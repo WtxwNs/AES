@@ -1,0 +1,81 @@
+{
+  "group": "halfcheetah_150k",
+  "config": {
+    "name": "freq_hc_sac",
+    "algo": "sac",
+    "task": "HalfCheetah-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "auto",
+      "auto_5x",
+      "damped_35",
+      "constant_shift",
+      "td_history_heat",
+      "auto_peak"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 256,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "auto",
+    "segments": 10
+  },
+  "profiles": {
+    "逐任务选参": {
+      "常规对照": "sac/auto",
+      "调优对照": "sac/auto_5x",
+      "AES": "sac/damped_35",
+      "关闭反馈": "sac/auto_5x"
+    },
+    "跨任务共用参数": {
+      "常规对照": "sac/auto",
+      "调优对照": "sac/constant_shift",
+      "AES": "sac/td_history_heat",
+      "关闭反馈": "sac/auto_peak"
+    }
+  },
+  "origins": {
+    "sac/auto": "hc_entropy_eval",
+    "sac/auto_5x": "hc_sac_early",
+    "sac/damped_35": "hc_sac_damped",
+    "sac/constant_shift": "hc_response_eval",
+    "sac/td_history_heat": "hc_sac_ratio",
+    "sac/auto_peak": "hc_matched_eval"
+  },
+  "signatures": {
+    "sac/auto": "af5f9f8706d19e7a3315d046a52df9b00a5ea12637046df34d623d30a05beb06",
+    "sac/auto_5x": "e6b5ea08565ee6ff2a62d99b5aff06fb9f27a7f990455fc0ccba61dce667e274",
+    "sac/damped_35": "d82557bf2f956e70a7fb6c7ecab67acd457590196d5bbef6eb8ef6a04258a3b2",
+    "sac/constant_shift": "9139fd409ad9bdb8c1b4af3d602d2b4e0b9282e5219c4decd29d03d7a6a2be2f",
+    "sac/td_history_heat": "8f840bda827c76e0335820af3256ae48503bbbc9c898b24a6a1daa70f22ea77d",
+    "sac/auto_peak": "16911451a300d108bf0bf6259bc81c217a03b7218f178db296ab0f591a4eca1a"
+  }
+}

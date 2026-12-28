@@ -1,0 +1,67 @@
+{
+  "group": "halfcheetah_150k",
+  "config": {
+    "name": "common_hc_sac",
+    "algo": "sac",
+    "task": "HalfCheetah-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "constant_shift",
+      "td_history_heat"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 256,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "constant_shift"
+  },
+  "methods": {
+    "常规对照": "sac/auto",
+    "调优对照": "sac/constant_shift",
+    "AES": "sac/td_history_heat"
+  },
+  "origins": {
+    "sac/auto": "hc_entropy_eval",
+    "sac/constant_shift": "hc_response_eval",
+    "sac/td_history_heat": "hc_sac_ratio"
+  },
+  "signatures": {
+    "sac/auto": "38e848a5aa3dc48776fd4e09535442631656100c88820232b46f4e0dc85595c5",
+    "sac/constant_shift": "98ae30e23f18d261179458641cf078bf37adc7106e7ceb3f9bfff21cb14c392b",
+    "sac/td_history_heat": "7a83dcc7b2b1f663a29311fd6e9357a618b639d32ed3d798a4cfb94f93b87187"
+  },
+  "runs": {
+    "sac/auto": "check_hc_sac",
+    "sac/constant_shift": "common_hc_sac",
+    "sac/td_history_heat": "common_hc_sac"
+  }
+}

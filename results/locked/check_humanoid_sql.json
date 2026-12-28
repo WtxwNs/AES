@@ -1,0 +1,67 @@
+{
+  "group": "humanoid_150k",
+  "config": {
+    "name": "check_humanoid_sql",
+    "algo": "sql",
+    "task": "Humanoid-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_1",
+      "fixed_0.85",
+      "sql_sqrt",
+      "sql_sqrt_time"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 8,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 128,
+    "width": 96,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_1"
+  },
+  "methods": {
+    "常规对照": "sql/fixed_1",
+    "调优对照": "sql/fixed_0.85",
+    "AES": "sql/sql_sqrt",
+    "关闭反馈": "sql/sql_sqrt_time"
+  },
+  "origins": {
+    "sql/fixed_1": "humanoid_sql_family",
+    "sql/fixed_0.85": "humanoid_sql_family",
+    "sql/sql_sqrt": "humanoid_sql_family",
+    "sql/sql_sqrt_time": "humanoid_sql_decay"
+  },
+  "signatures": {
+    "sql/fixed_1": "ec46486cbc7c07145647122fcde3b2afe799705909a820582877527576438256",
+    "sql/fixed_0.85": "8235a6a9c68b9c72e577d2d0e8e43e0014c67dd019730cb0f4a36234ca1c8cac",
+    "sql/sql_sqrt": "b4ef11dc4f753d9a2675e8820bfde0027ec8e96f3de15204aa04a84e81e2f688",
+    "sql/sql_sqrt_time": "18032176de65f9c2f3c28b4925b00f13a69fbc52b8faa26915c9a87b1c04ebc3"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "run": "toy_ppo_pulse",
+  "episodes": 1600,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 3840,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "sha256": {
+    "manifest.json": "4d11f4cbe356ad80b35ede93e66b8f98278eca09a93b999aaef175132b93bc0d",
+    "curve.jsonl": "2545ac179fe9ab0a67cf7548eea77ae22df76dae06782d7c982c6b4bc8137803",
+    "summary.json": "718c2b12f7d7cf0519763d810b12510d7ba966cf1722b9ffecd11c98700fc175",
+    "final.pt": "61b35e9a2bf0a0f691ea062cfa7e8c481eb51e92a0f36d854f90259100be55b2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "run": "walker_meow_local_stationary",
+  "episodes": 180,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 36500,
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "sha256": {
+    "manifest.json": "1dbb7b8007a8170ec3234559edf5a1511ee4bbe2eedc7d2e028085dfc95b8d51",
+    "curve.jsonl": "8d70bc0a8d8cefe138c2eb2a60ae5b9ed18ca1beb6f2437d5c6e1767b18f1f32",
+    "summary.json": "3b1183e9d2fe0ee814a631ec01fad708e8f9c880ff4bac43411a02c1b431fedc",
+    "final.pt": "6e672709bc5fa2872f90c33f831b21a61dbf219e312aa51b9ffe1f26f31cd245"
+  }
+}

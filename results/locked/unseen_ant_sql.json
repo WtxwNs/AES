@@ -1,0 +1,74 @@
+{
+  "group": "ant_150k",
+  "config": {
+    "name": "unseen_ant_sql",
+    "algo": "sql",
+    "task": "Ant-v4",
+    "steps": 150000,
+    "seeds": [
+      17
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_1",
+      "fixed_2",
+      "fixed_0.85",
+      "ant_pressure",
+      "sql_ease"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 8,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 128,
+    "width": 96,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 17,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_1",
+    "segments": 6
+  },
+  "methods": {
+    "常规对照": "sql/fixed_1",
+    "逐任务调优对照": "sql/fixed_2",
+    "共用调优对照": "sql/fixed_0.85",
+    "联合筛选AES": "sql/ant_pressure",
+    "共用AES": "sql/sql_ease",
+    "联合筛选关闭反馈": "sql/fixed_2",
+    "共用关闭反馈": "sql/fixed_0.85"
+  },
+  "origins": {
+    "sql/fixed_1": "ant_sql_family",
+    "sql/fixed_2": "ant_sql_range",
+    "sql/fixed_0.85": "ant_sql_family",
+    "sql/ant_pressure": "ant_sql_range",
+    "sql/sql_ease": "ant_sql_shared"
+  },
+  "signatures": {
+    "sql/fixed_1": "06aa9e014bcf0433855d76a8566d061f88fc9c379003c6557010be3d365e413b",
+    "sql/fixed_2": "87437b24b87f4e3ee06a1b03503fd3b07f66ba3115bb59f37a53163fd908df8b",
+    "sql/fixed_0.85": "09cbc70096daa052cee1c59c313a1c7eb7a4adacd4998352c4a31618b44614fe",
+    "sql/ant_pressure": "d375ced4844bde51b05602315e9c6edd65bd777b6c0785eed3a54166050a4eb8",
+    "sql/sql_ease": "779712ce720afea3ce7156333e8726f37c627c1662ced9007161321e09aa767d"
+  },
+  "unseen": true
+}

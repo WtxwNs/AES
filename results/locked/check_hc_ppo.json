@@ -1,0 +1,64 @@
+{
+  "group": "halfcheetah_150k",
+  "config": {
+    "name": "check_hc_ppo",
+    "algo": "ppo",
+    "task": "HalfCheetah-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0",
+      "fixed_0.03",
+      "ppo_late_mean"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 10,
+    "warmup": 0,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 64,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0"
+  },
+  "methods": {
+    "常规对照": "ppo/fixed_0",
+    "调优对照": "ppo/fixed_0.03",
+    "AES": "ppo/ppo_late_mean",
+    "关闭反馈": "ppo/fixed_0.03"
+  },
+  "origins": {
+    "ppo/fixed_0": "hc_ppo_150",
+    "ppo/fixed_0.03": "hc_ppo_fixed",
+    "ppo/ppo_late_mean": "hc_ppo_remaining"
+  },
+  "signatures": {
+    "ppo/fixed_0": "4e509b76faa135b5a9ba87b47274901497b160c485509c438290018c60f01837",
+    "ppo/fixed_0.03": "8e3f11f9276a85b57978291849e9f91a84430cde6de10d28bb8df0408792f1be",
+    "ppo/ppo_late_mean": "756f02b2b0b22c656b5c0e52fa38274ce38eb89906f60fed59175c8d5a08831f"
+  }
+}

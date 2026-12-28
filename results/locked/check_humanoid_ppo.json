@@ -1,0 +1,67 @@
+{
+  "group": "humanoid_150k",
+  "config": {
+    "name": "check_humanoid_ppo",
+    "algo": "ppo",
+    "task": "Humanoid-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0",
+      "fixed_0.003",
+      "stride_mean",
+      "fixed_0.01"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 10,
+    "warmup": 0,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 64,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0"
+  },
+  "methods": {
+    "常规对照": "ppo/fixed_0",
+    "调优对照": "ppo/fixed_0.003",
+    "AES": "ppo/stride_mean",
+    "关闭反馈": "ppo/fixed_0.01"
+  },
+  "origins": {
+    "ppo/fixed_0": "humanoid_ppo_family",
+    "ppo/fixed_0.003": "humanoid_ppo_family",
+    "ppo/stride_mean": "humanoid_ppo_family",
+    "ppo/fixed_0.01": "humanoid_ppo_family"
+  },
+  "signatures": {
+    "ppo/fixed_0": "f3611a775b7e47c474a9918383fd1c0ae09b73be14b0f9e128fad8d135356fa4",
+    "ppo/fixed_0.003": "dc442bca7eb951c248bdfe2901a509ac5b3e5b33f09d94acf1dbe99f7abaa7dc",
+    "ppo/stride_mean": "902deca0faf7b09cc1c8f0f9326535aaa955e4fcf699b922c86921edae1c79e1",
+    "ppo/fixed_0.01": "ce2c8888a5e41fbc210ff527449b8e37c3e6b630a979419df1d15ce9864dc265"
+  }
+}

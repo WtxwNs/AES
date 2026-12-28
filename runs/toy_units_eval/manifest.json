@@ -1,0 +1,1886 @@
+{
+  "config": {
+    "name": "toy_units_eval",
+    "algo": "sac",
+    "task": "NonStationaryMultiGoal-v0",
+    "steps": 40000,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed",
+      "steady"
+    ],
+    "labels": [
+      "auto",
+      "auto_0.1",
+      "fixed_0.2",
+      "fixed_0.05",
+      "fixed_0.01",
+      "track",
+      "react",
+      "pulse"
+    ],
+    "every": 1000,
+    "episodes": 10,
+    "workers": 14,
+    "copies": 4,
+    "warmup": 800,
+    "capacity": 200000,
+    "batch": 128,
+    "width": 128,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 0.03333333333333333,
+    "obs_scale": 0.2
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "auto_0.1",
+        "mode": "auto",
+        "base": 0.1,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.05",
+        "mode": "fixed",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.01",
+        "mode": "fixed",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "track",
+        "mode": "adaptive",
+        "base": 0.15,
+        "floor": 0.015,
+        "cap": 0.35,
+        "decay": 1800,
+        "boost": 5.0,
+        "scale": 0.02,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "react",
+        "mode": "adaptive",
+        "base": 0.12,
+        "floor": 0.008,
+        "cap": 0.3,
+        "decay": 800,
+        "boost": 10.0,
+        "scale": 0.025,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "pulse",
+        "mode": "adaptive",
+        "base": 0.2,
+        "floor": 0.008,
+        "cap": 0.28,
+        "decay": 650,
+        "boost": 5.0,
+        "scale": 0.012,
+        "power": 0.5
+      }
+    }
+  ],
+  "runtime": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "mujoco": "3.2.7",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "python": "3.12.3",
+    "gymnasium": "0.29.1",
+    "numpy": "1.26.4",
+    "files": {
+      "driftlab/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "driftlab/batch.py": "803703fd364f1f8cbc2598794dc3b4fbe8b8f50401ba4ee5b2d281c137799162",
+      "driftlab/control.py": "32e6b266fd03340d687ebf2342a5c47920a0eeecda793d84eb574aee645e811f",
+      "driftlab/meow.py": "0496a6b25a7a76a7168c157e5029978c083a05315fa5706218631699f2802f25",
+      "driftlab/physics.cpp": "92f74733cb781e3427c745f1595a4a7e839948f1eeb80bdfb883f47eb014c180",
+      "driftlab/ppo.py": "a3e774ce3b1b366b8cac1ca5a32d1bb5079d0b97ebd13fd77c7e139cebfd73ac",
+      "driftlab/run.py": "d7abff0896ed2ddd05a3da95b66bebbcb64944ea3947a5db7f477cd5b69d3eca",
+      "driftlab/sac.py": "9a14aa405a3db0d6699adecb934a0349bc05847a962116136a4ebe155034bd6d",
+      "driftlab/sql.py": "724596e3ec8222daafc58590d574ed6be57d1186733ab7e363c7a7b735e9950c",
+      "driftlab/toy.py": "9ebae9820c651d0367ca6694464137f4c9704b3cd037c74c4c5c6afb465f53fd",
+      "driftlab/world.py": "78630ae237bbced683447252e2ee0851b73d7f0edc4a029f9aa29590a7c57967"
+    }
+  },
+  "controller_columns": [
+    "alpha",
+    "q90",
+    "ema_fast",
+    "ema_slow",
+    "surprise",
+    "sum_alpha",
+    "sum_sq_alpha"
+  ]
+}

@@ -1,0 +1,974 @@
+{
+  "config": {
+    "name": "hc_sac_eval",
+    "algo": "sac",
+    "task": "HalfCheetah-v4",
+    "steps": 100000,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed",
+      "steady"
+    ],
+    "labels": [
+      "auto",
+      "fixed_0.2",
+      "steady_decay",
+      "focus"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 8,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 128,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "abrupt",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "linear",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "linear",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "linear",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "periodic",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "periodic",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "periodic",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "mixed",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "mixed",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "mixed",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 1,
+      "pattern": "steady",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 2,
+      "pattern": "steady",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "auto",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "fixed_0.2",
+        "mode": "fixed",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "steady_decay",
+        "mode": "adaptive",
+        "base": 0.7,
+        "floor": 0.018,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5
+      }
+    },
+    {
+      "seed": 3,
+      "pattern": "steady",
+      "rule": {
+        "name": "focus",
+        "mode": "adaptive",
+        "base": 0.45,
+        "floor": 0.004,
+        "cap": 1.0,
+        "decay": 1250,
+        "boost": 3.0,
+        "scale": 0.009,
+        "power": 0.5
+      }
+    }
+  ],
+  "runtime": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "mujoco": "3.2.7",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "python": "3.12.3",
+    "gymnasium": "0.29.1",
+    "numpy": "1.26.4",
+    "files": {
+      "driftlab/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "driftlab/batch.py": "990a0464243cf37d51b6d87bab88b6eb01faea3606dc4f7c1fad05048c10f136",
+      "driftlab/control.py": "32e6b266fd03340d687ebf2342a5c47920a0eeecda793d84eb574aee645e811f",
+      "driftlab/meow.py": "a83b23244f731af7e06dc528457a4740f1d0d585eaf9cbc044a695baa678edb0",
+      "driftlab/physics.cpp": "92f74733cb781e3427c745f1595a4a7e839948f1eeb80bdfb883f47eb014c180",
+      "driftlab/run.py": "5b3f75f18c221b564603e0110325a1e2e3bb6524a1d29cfe4f827d7ce1893375",
+      "driftlab/sac.py": "d427eb4df82bad63e81eb2c358ab475663d92edf2fae02b43da5a73205286d3e",
+      "driftlab/sql.py": "e5b6dae3fc666afdb3c22ae0085be36516df3f5dcaeb7c0c58250190dec3e715",
+      "driftlab/world.py": "78630ae237bbced683447252e2ee0851b73d7f0edc4a029f9aa29590a7c57967"
+    }
+  },
+  "controller_columns": [
+    "alpha",
+    "q90",
+    "ema_fast",
+    "ema_slow",
+    "surprise",
+    "sum_alpha",
+    "sum_sq_alpha"
+  ]
+}

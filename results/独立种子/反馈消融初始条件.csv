@@ -1,0 +1,10 @@
+﻿run,reference_run,algorithm,max_initial_episode_return_gap,initial_contribution_to_auc_difference,extra_parameter_check,first_action_max_diff,initial_weight_max_diff
+paired_hc_sac,common_hc_sac,sac,0.0,0.0,False,,
+paired_hopper_sac,common_hopper_sac,sac,0.0,0.0,False,,
+paired_ant_sac,common_ant_sac,sac,0.0,0.0,False,,
+paired_humanoid_sac,common_humanoid_sac,sac,0.0,0.0,False,,
+paired_hopper_ppo,check_hopper_ppo,ppo,0.0,0.0,False,,
+paired_hc_meow,common_hc_meow,meow,0.0,0.0,False,,
+paired_walker_meow,common_walker_meow,meow,0.0,0.0,False,,
+paired_hopper_meow,common_hopper_meow,meow,0.0,0.0,False,,
+paired_humanoid_meow,common_humanoid_meow,meow,0.0,0.0,False,,

@@ -1,0 +1,14 @@
+{
+  "run": "walker_sac_delay",
+  "episodes": 800,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 36500,
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "sha256": {
+    "manifest.json": "9c3238afbac94e0104196a84a8a336918bc0eafbd5fd3a32ba7427c81ec750d1",
+    "curve.jsonl": "7ab64ce63643f3cc78c327dbcdd0f9ef8fde6fc2279f6bba07ba971a741a9a53",
+    "summary.json": "5dbe91ae1c17c27c30ef60d3a7746e3a0a22d35c9ff0dfc32c12c4ae2fe18743",
+    "final.pt": "c0023dbdbb366dd82073f18864d4e04ef4d89d17a39aa9877990ffb838a0f9b1"
+  }
+}

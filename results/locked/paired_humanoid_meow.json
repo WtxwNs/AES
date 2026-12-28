@@ -1,0 +1,52 @@
+{
+  "group": "humanoid_150k",
+  "config": {
+    "name": "paired_humanoid_meow",
+    "algo": "meow",
+    "task": "Humanoid-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "broad_time"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 128,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0005,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "broad_time"
+  },
+  "signatures": {
+    "meow/broad_time": "5f79086ea520acc555dded3894d110cf2b36d971848377ed3215380bb92b47c1"
+  },
+  "origins": {
+    "meow/broad_time": "ant_meow_decay"
+  }
+}

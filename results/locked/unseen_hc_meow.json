@@ -1,0 +1,77 @@
+{
+  "group": "halfcheetah_150k",
+  "config": {
+    "name": "unseen_hc_meow",
+    "algo": "meow",
+    "task": "HalfCheetah-v4",
+    "steps": 150000,
+    "seeds": [
+      17
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0.2",
+      "fixed_0.18",
+      "fixed_0.3",
+      "flow_history",
+      "broad",
+      "broad_time"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 128,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0005,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 17,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0.2",
+    "segments": 6
+  },
+  "methods": {
+    "常规对照": "meow/fixed_0.2",
+    "逐任务调优对照": "meow/fixed_0.18",
+    "共用调优对照": "meow/fixed_0.3",
+    "联合筛选AES": "meow/flow_history",
+    "共用AES": "meow/broad",
+    "联合筛选关闭反馈": "meow/fixed_0.2",
+    "共用关闭反馈": "meow/broad_time"
+  },
+  "origins": {
+    "meow/fixed_0.2": "hc_meow_150",
+    "meow/fixed_0.18": "hc_meow_heating",
+    "meow/fixed_0.3": "hc_meow_150",
+    "meow/flow_history": "hc_meow_ratio",
+    "meow/broad": "hc_meow_150",
+    "meow/broad_time": "ant_meow_decay"
+  },
+  "signatures": {
+    "meow/fixed_0.2": "041e5597a078b2b47a8a7e8e5a4276d54044ffe59971c67e6af8e773c7313a04",
+    "meow/fixed_0.18": "8fa987690d3b95063e89e4e304571050c403a01217e9d92ea65c4a4233882756",
+    "meow/fixed_0.3": "731809ecae2ed91a4929a3e57564693c94e3e688420bd4e2ac5fa8a563a31fb6",
+    "meow/flow_history": "ecb7433858eef6773097cbe8d6ad11e64b93bc1ff09a6a0925329f961e804778",
+    "meow/broad": "7b2403168fd5be434867a57ebea6b1f34157122a67f2baf13e6638e7dd6aafa2",
+    "meow/broad_time": "e49dc2def7dfab89e9674655f1d0a4ee7edb68ce13deeaff498f212f58549671"
+  },
+  "unseen": true
+}

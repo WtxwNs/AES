@@ -1,0 +1,67 @@
+{
+  "group": "ant_150k",
+  "config": {
+    "name": "check_ant_meow",
+    "algo": "meow",
+    "task": "Ant-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0.2",
+      "fixed_0.442",
+      "broad",
+      "broad_time"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 128,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0005,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0.2"
+  },
+  "methods": {
+    "常规对照": "meow/fixed_0.2",
+    "调优对照": "meow/fixed_0.442",
+    "AES": "meow/broad",
+    "关闭反馈": "meow/broad_time"
+  },
+  "origins": {
+    "meow/fixed_0.2": "ant_meow_family",
+    "meow/fixed_0.442": "ant_meow_family",
+    "meow/broad": "ant_meow_family",
+    "meow/broad_time": "ant_meow_decay"
+  },
+  "signatures": {
+    "meow/fixed_0.2": "1452ab532b069f2c9cc369f57bc2da59d3ab9fb6aae4e16a9b954adbcd9ec510",
+    "meow/fixed_0.442": "44d8fd0f55491f1765ea8ed00d9fc89af5fd3e9bfcfe23d342b450c47b86ef83",
+    "meow/broad": "412f2bdfd6c701c0e371219d68c936a850321319bdfc4d9775701de26a70c26d",
+    "meow/broad_time": "abd520618d25b0b334e8a5c6234fb28452796593958114a6eef99595761dd860"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "group": "humanoid_150k",
+  "config": {
+    "name": "check_humanoid_sac",
+    "algo": "sac",
+    "task": "Humanoid-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "auto",
+      "constant_shift",
+      "shift_start_6500_cool"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 256,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "auto"
+  },
+  "methods": {
+    "常规对照": "sac/auto",
+    "调优对照": "sac/constant_shift",
+    "AES": "sac/shift_start_6500_cool",
+    "关闭反馈": "sac/constant_shift"
+  },
+  "origins": {
+    "sac/auto": "humanoid_sac_primary",
+    "sac/constant_shift": "humanoid_sac_secondary",
+    "sac/shift_start_6500_cool": "humanoid_sac_start1"
+  },
+  "signatures": {
+    "sac/auto": "27af5a9aa5ae4c57dc2d025d48f076ac257ef452c1eb191d1925b4510c60cb4e",
+    "sac/constant_shift": "5aac47548efe363a591db39b7e47b2cd3984147c2295cda8f4dbba02ef6f664d",
+    "sac/shift_start_6500_cool": "4b0b13e25b5fd6a4329d3842541def0c1a7547aafbc460f051a6fca65797c34f"
+  }
+}

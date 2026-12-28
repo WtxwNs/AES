@@ -1,0 +1,66 @@
+{
+  "group": "ant_150k",
+  "config": {
+    "name": "common_ant_ppo",
+    "algo": "ppo",
+    "task": "Ant-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "ppo_history"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 10,
+    "warmup": 0,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 64,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "ppo_history"
+  },
+  "methods": {
+    "常规对照": "ppo/fixed_0",
+    "调优对照": "ppo/fixed_0.03",
+    "AES": "ppo/ppo_history"
+  },
+  "origins": {
+    "ppo/fixed_0": "ant_ppo_family",
+    "ppo/fixed_0.03": "ant_ppo_family",
+    "ppo/ppo_history": "ant_ppo_family"
+  },
+  "signatures": {
+    "ppo/fixed_0": "c7dc7ca2db49ab3a905cda994447f539c60f2afe32990d5098b977056975e213",
+    "ppo/fixed_0.03": "75070e0d5fb687f28244e5c51a8af31bc448a6c3e406c06fe44bb03af6a775eb",
+    "ppo/ppo_history": "6079e83bd09676fad5d2181ddafa4b87d24e87cb8679a95916fd39f918f8d68a"
+  },
+  "runs": {
+    "ppo/fixed_0": "check_ant_ppo",
+    "ppo/fixed_0.03": "check_ant_ppo",
+    "ppo/ppo_history": "common_ant_ppo"
+  }
+}

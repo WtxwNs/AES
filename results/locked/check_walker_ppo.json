@@ -1,0 +1,67 @@
+{
+  "group": "walker2d_150k",
+  "config": {
+    "name": "check_walker_ppo",
+    "algo": "ppo",
+    "task": "Walker2d-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0",
+      "fixed_0.01",
+      "stride_center",
+      "fixed_0.02"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 10,
+    "warmup": 0,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 64,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0"
+  },
+  "methods": {
+    "常规对照": "ppo/fixed_0",
+    "调优对照": "ppo/fixed_0.01",
+    "AES": "ppo/stride_center",
+    "关闭反馈": "ppo/fixed_0.02"
+  },
+  "origins": {
+    "ppo/fixed_0": "walker_ppo_transfer",
+    "ppo/fixed_0.01": "walker_ppo_transfer",
+    "ppo/stride_center": "walker_ppo_feedback",
+    "ppo/fixed_0.02": "walker_ppo_center"
+  },
+  "signatures": {
+    "ppo/fixed_0": "c87b9f9dd8e826ca6dc8e82799e227c323d3e07ad84f1ac5570c107a269c2ba6",
+    "ppo/fixed_0.01": "de5bfe4d32da9037bf86244fe339f9dd24fa1ba0853021a0e409b0b00635c4c9",
+    "ppo/stride_center": "d7f2808a5d89d550cbd74790640750fbaf0b5ce8ec0cd15c4ad17ea3acd4aacf",
+    "ppo/fixed_0.02": "6e6c4e1c5f289605e711619b9368abe37843b9279e9ba982be77d4c01c83e28b"
+  }
+}

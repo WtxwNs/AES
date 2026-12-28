@@ -1,23 +1,13 @@
+.work/
 __pycache__/
+.pytest_cache/
 *.py[cod]
-
-# Training outputs
 runs/
-runs_*/
-cleanrl/runs/
-cleanrl/runs_*/
-skrl/runs/
-skrl/runs_*/
-toy/ckpts/
-toy/runs/
-
-# Local logs and checkpoints
+results/
+*.tar.gz
+*.so
+.venv/
+*.zip
 *.pt
 *.pth
-events.out.tfevents.*
-
-runs_paper/
-runs_smoke/
-paper_matrix.json
-mujoco_matrix.json
-toy_matrix.json
+*.env

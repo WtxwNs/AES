@@ -1,0 +1,14 @@
+{
+  "run": "humanoid_meow_heat",
+  "episodes": 240,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 36500,
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "sha256": {
+    "manifest.json": "90d64996e7c3f2db749a6ae30b2fc8fef38c93a919a8eafbd0702e18f7266c71",
+    "curve.jsonl": "b73fc0f83857e76fea7e27c04e872e2f2a84c5453c423d309c3be3a50be3e4ab",
+    "summary.json": "27f9b0544ee98861c8cba4f2f659268711ceb0f548c92183154b41711a3866a0",
+    "final.pt": "97ed99471258c83a813379e796e7357c656b7e252a122775d48ddd9f7014e23b"
+  }
+}

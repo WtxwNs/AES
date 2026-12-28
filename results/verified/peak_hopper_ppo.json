@@ -1,0 +1,14 @@
+{
+  "run": "peak_hopper_ppo",
+  "episodes": 50,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 9600,
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "sha256": {
+    "manifest.json": "c62aea19bc20ef7095bbf2fa94c802c39eaa7134f17ae6917aeb0c0f4d4c6307",
+    "curve.jsonl": "f75f938f7d656b400f00aeee4f680ff8082c3c54229055b723e0e9422967c2a0",
+    "summary.json": "5d4ab6a6c0420ef14ae72ec63d79d22f099ebb84cf39e564af17ad99a0155925",
+    "final.pt": "fd2589ce7c091c9f49005cd75a6d2e7451af4866af4f03a4e0b45cba7ccbcfda"
+  }
+}

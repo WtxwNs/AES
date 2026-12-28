@@ -1,0 +1,71 @@
+{
+  "group": "hopper_transfer_150k",
+  "config": {
+    "name": "unseen_hopper_sql",
+    "algo": "sql",
+    "task": "Hopper-v4",
+    "steps": 150000,
+    "seeds": [
+      17
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_1",
+      "fixed_0.2",
+      "fixed_0.85",
+      "sql_ease"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 8,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 128,
+    "width": 96,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 17,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_1",
+    "segments": 6
+  },
+  "methods": {
+    "常规对照": "sql/fixed_1",
+    "逐任务调优对照": "sql/fixed_0.2",
+    "共用调优对照": "sql/fixed_0.85",
+    "联合筛选AES": "sql/sql_ease",
+    "共用AES": "sql/sql_ease",
+    "联合筛选关闭反馈": "sql/fixed_0.85",
+    "共用关闭反馈": "sql/fixed_0.85"
+  },
+  "origins": {
+    "sql/fixed_1": "hopper_sql_transfer",
+    "sql/fixed_0.2": "hopper_sql_transfer",
+    "sql/fixed_0.85": "hopper_sql_transfer",
+    "sql/sql_ease": "hopper_sql_shared"
+  },
+  "signatures": {
+    "sql/fixed_1": "8798176cd3c4b07d7e6acc18348c373632c464d41d68e5cd1553a82630858893",
+    "sql/fixed_0.2": "0ffcfa71b3c77921f08647aa8941ae7ff08509b6ec57de7a53e922c54edb15f8",
+    "sql/fixed_0.85": "e6f00ca92dfbdb1a2ea063d713dbc4e4072347e4877881dfa148c712ec79db13",
+    "sql/sql_ease": "a85e6683d2560a076573c663d42a8a055313a4447fca0660a13eb7e9b9a6ce80"
+  },
+  "unseen": true
+}

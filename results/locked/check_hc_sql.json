@@ -1,0 +1,67 @@
+{
+  "group": "halfcheetah_150k",
+  "config": {
+    "name": "check_hc_sql",
+    "algo": "sql",
+    "task": "HalfCheetah-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_1",
+      "fixed_0.85",
+      "sql_extended",
+      "sql_extended_time"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 8,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 128,
+    "width": 96,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_1"
+  },
+  "methods": {
+    "常规对照": "sql/fixed_1",
+    "调优对照": "sql/fixed_0.85",
+    "AES": "sql/sql_extended",
+    "关闭反馈": "sql/sql_extended_time"
+  },
+  "origins": {
+    "sql/fixed_1": "hc_sql_150",
+    "sql/fixed_0.85": "hc_sql_means",
+    "sql/sql_extended": "hc_sql_close",
+    "sql/sql_extended_time": "hc_sql_extended"
+  },
+  "signatures": {
+    "sql/fixed_1": "8455fbd600daea95ff84558bfe800e1ee5b4c0b71bee1fbbb5f2d48170c4bd94",
+    "sql/fixed_0.85": "f961d009ed8d2607f74dbd446156649452975ab90be166d65ab53575ed116797",
+    "sql/sql_extended": "b6053d4d5774b3778b8e4db9c1ee6affcbd7d06ab432477f415eb9b55e2b9fe8",
+    "sql/sql_extended_time": "6dc502ff8ad6bd124ca4b39710819b2781ef2697994a7adf01c7974743bcc341"
+  }
+}

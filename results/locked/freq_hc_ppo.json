@@ -1,0 +1,75 @@
+{
+  "group": "halfcheetah_150k",
+  "config": {
+    "name": "freq_hc_ppo",
+    "algo": "ppo",
+    "task": "HalfCheetah-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0",
+      "fixed_0.03",
+      "ppo_late_mean",
+      "ppo_history"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 10,
+    "warmup": 0,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 64,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0",
+    "segments": 10
+  },
+  "profiles": {
+    "逐任务选参": {
+      "常规对照": "ppo/fixed_0",
+      "调优对照": "ppo/fixed_0.03",
+      "AES": "ppo/ppo_late_mean",
+      "关闭反馈": "ppo/fixed_0.03"
+    },
+    "跨任务共用参数": {
+      "常规对照": "ppo/fixed_0",
+      "调优对照": "ppo/fixed_0.03",
+      "AES": "ppo/ppo_history",
+      "关闭反馈": "ppo/fixed_0.03"
+    }
+  },
+  "origins": {
+    "ppo/fixed_0": "hc_ppo_150",
+    "ppo/fixed_0.03": "hc_ppo_fixed",
+    "ppo/ppo_late_mean": "hc_ppo_remaining",
+    "ppo/ppo_history": "hc_ppo_ratio"
+  },
+  "signatures": {
+    "ppo/fixed_0": "8f8dba8ade01b409ddab1cfa701b3a0bcf752392fa9005f3d8a25ae690367720",
+    "ppo/fixed_0.03": "a003d05b38ab5a1623ca54f4eab41cf6380edb2c7d65dddba3bffe11fbe1f981",
+    "ppo/ppo_late_mean": "23146cfce1c875da10931ec958f68592a7d935d4dbccb88929bc3a627e1e3134",
+    "ppo/ppo_history": "4f6fbebf00769e7986b95d5ec93bde37b1f3bc0fea7736640792ed875dd30d80"
+  }
+}

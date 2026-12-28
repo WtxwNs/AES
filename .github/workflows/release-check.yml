@@ -1,14 +1,37 @@
 name: Reproduction checks
 on: [push, pull_request]
+permissions:
+  contents: read
+
 jobs:
   cpu:
     runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -r cleanrl/requirements-aes.txt
-      - run: python scripts/check_release.py
-      - run: OMP_NUM_THREADS=1 python -m unittest discover -s tests -v
+      - name: Prepare workspace
+        run: |
+          mkdir -p .work/scratch
+          echo "TMPDIR=$PWD/.work/scratch" >> "$GITHUB_ENV"
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements-west.txt
+      - name: Build MuJoCo extension
+        run: python build.py
+      - name: Recompute AUC from episode returns
+        run: |
+          python study.py --output .work/recalculated
+          cmp results/entropy_rules.json .work/recalculated/entropy_rules.json
+          cmp results/漂移平均AUC总表.csv .work/recalculated/漂移平均AUC总表.csv
+          cmp results/共用参数留出种子等权AUC.csv .work/recalculated/共用参数留出种子等权AUC.csv
+      - name: Test learning, physics and recorded experiments
+        run: python -m pytest -q tests

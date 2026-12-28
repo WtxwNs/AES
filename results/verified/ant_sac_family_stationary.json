@@ -1,0 +1,14 @@
+{
+  "run": "ant_sac_family_stationary",
+  "episodes": 240,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 36500,
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "sha256": {
+    "manifest.json": "d2074a36c2dcd146ddf3a9ca9e8503d2394ee803aeb3a6cfb0016ae483c0151b",
+    "curve.jsonl": "a01f48a13ab635e699f290374ec288b7cd68e0782d9be1679be1603b9ad826d3",
+    "summary.json": "42ffa6042b1082bdebfbab8ab04696074f77330dc84d6d950ee8796941dfbdd4",
+    "final.pt": "04d1d2f63293b0a0a7a57359dd9c5244aaf1dbcf13e9fe4bcf6dc32cb4d03eb8"
+  }
+}

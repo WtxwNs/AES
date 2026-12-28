@@ -1,0 +1,75 @@
+{
+  "group": "ant_150k",
+  "config": {
+    "name": "freq_ant_ppo",
+    "algo": "ppo",
+    "task": "Ant-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0",
+      "fixed_0.03",
+      "ppo_late_mean",
+      "ppo_history"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 10,
+    "warmup": 0,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 64,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0",
+    "segments": 10
+  },
+  "profiles": {
+    "逐任务选参": {
+      "常规对照": "ppo/fixed_0",
+      "调优对照": "ppo/fixed_0.03",
+      "AES": "ppo/ppo_late_mean",
+      "关闭反馈": "ppo/fixed_0.03"
+    },
+    "跨任务共用参数": {
+      "常规对照": "ppo/fixed_0",
+      "调优对照": "ppo/fixed_0.03",
+      "AES": "ppo/ppo_history",
+      "关闭反馈": "ppo/fixed_0.03"
+    }
+  },
+  "origins": {
+    "ppo/fixed_0": "ant_ppo_family",
+    "ppo/fixed_0.03": "ant_ppo_family",
+    "ppo/ppo_late_mean": "ant_ppo_family",
+    "ppo/ppo_history": "ant_ppo_family"
+  },
+  "signatures": {
+    "ppo/fixed_0": "696297f00dea2299261f8bcb59095af16efb2dc687bb49999cf61ede1d7285c1",
+    "ppo/fixed_0.03": "6709018c68589c32040a4cb5046600acad7e303d2d49d864f153514586513f0b",
+    "ppo/ppo_late_mean": "2d827ce623a3b15deb6ba59734ed00f3b310e0402a78480304ae1001bce95c98",
+    "ppo/ppo_history": "5ad44e3e9b94e3975c9dec4de6402248876d5194dac3765038d79faf223b91a0"
+  }
+}

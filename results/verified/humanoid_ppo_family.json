@@ -1,0 +1,14 @@
+{
+  "run": "humanoid_ppo_family",
+  "episodes": 960,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 9600,
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "sha256": {
+    "manifest.json": "1ef60ad37a66cb943e105fdbcde9badd0cabe274f5359671cfd299fd26cf9153",
+    "curve.jsonl": "efec717c4b9fe86dbf3c26a03705f24d0bc8198f757058e5b89deb2ee9a5fb92",
+    "summary.json": "13228d984e6ba3ec099792628792aaf3cb61abec9b62b2a9f0dbee1eb6322ecb",
+    "final.pt": "4d8321498613e3dbc44dc061e3d72ce06adbbc8a1124187802c559b5ead77ede"
+  }
+}

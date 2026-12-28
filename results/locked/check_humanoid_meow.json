@@ -1,0 +1,67 @@
+{
+  "group": "humanoid_150k",
+  "config": {
+    "name": "check_humanoid_meow",
+    "algo": "meow",
+    "task": "Humanoid-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0.2",
+      "fixed_0.3",
+      "survival_only",
+      "fixed_0.175"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 128,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0005,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0.2"
+  },
+  "methods": {
+    "常规对照": "meow/fixed_0.2",
+    "调优对照": "meow/fixed_0.3",
+    "AES": "meow/survival_only",
+    "关闭反馈": "meow/fixed_0.175"
+  },
+  "origins": {
+    "meow/fixed_0.2": "humanoid_meow_base",
+    "meow/fixed_0.3": "humanoid_meow_local",
+    "meow/survival_only": "humanoid_meow_response",
+    "meow/fixed_0.175": "humanoid_meow_response"
+  },
+  "signatures": {
+    "meow/fixed_0.2": "337a940fa3cc45f276caf467ab1dad251a874fe8ab6109d80702cee210d30f44",
+    "meow/fixed_0.3": "516cffed8b6ec4c8574b90d8a05a3985c9c1611e97e98b18e8f6ac9ef99b6531",
+    "meow/survival_only": "114e34688a032933d36bb9e27df6e83063f2484cc99be60927e3a83931eb8c8a",
+    "meow/fixed_0.175": "de0a688923c0db106f16ccb86489fc8d91ea8706bbba2a0d03eadac0da6e8b65"
+  }
+}

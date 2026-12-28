@@ -1,0 +1,67 @@
+{
+  "group": "ant_150k",
+  "config": {
+    "name": "common_ant_sql",
+    "algo": "sql",
+    "task": "Ant-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0.85",
+      "sql_ease"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 8,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 128,
+    "width": 96,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0.85"
+  },
+  "methods": {
+    "常规对照": "sql/fixed_1",
+    "调优对照": "sql/fixed_0.85",
+    "AES": "sql/sql_ease"
+  },
+  "origins": {
+    "sql/fixed_1": "ant_sql_family",
+    "sql/fixed_0.85": "ant_sql_family",
+    "sql/sql_ease": "ant_sql_shared"
+  },
+  "signatures": {
+    "sql/fixed_1": "c3ecde18ed718e7c5ae97e8d93d3180b73ba8892424fcf994c596e11c9545085",
+    "sql/fixed_0.85": "caf805b7d9e3552ee518810719d1f5b58abeb7777d996e99ed4e0740d1bb3c86",
+    "sql/sql_ease": "75af1b2fdf135a97cc1a3f2321b16f1627abcb9aa829e9e0dec17640a9cbd3e0"
+  },
+  "runs": {
+    "sql/fixed_1": "check_ant_sql",
+    "sql/fixed_0.85": "common_ant_sql",
+    "sql/sql_ease": "common_ant_sql"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "group": "ant_150k",
+  "config": {
+    "name": "freq_ant_sac",
+    "algo": "sac",
+    "task": "Ant-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "auto",
+      "fixed_0.05",
+      "support_6000_local",
+      "constant_shift",
+      "td_history_heat",
+      "auto_peak"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 256,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "auto",
+    "segments": 10
+  },
+  "profiles": {
+    "逐任务选参": {
+      "常规对照": "sac/auto",
+      "调优对照": "sac/fixed_0.05",
+      "AES": "sac/support_6000_local",
+      "关闭反馈": "sac/fixed_0.05"
+    },
+    "跨任务共用参数": {
+      "常规对照": "sac/auto",
+      "调优对照": "sac/constant_shift",
+      "AES": "sac/td_history_heat",
+      "关闭反馈": "sac/auto_peak"
+    }
+  },
+  "origins": {
+    "sac/auto": "ant_sac_family",
+    "sac/fixed_0.05": "ant_sac_support",
+    "sac/support_6000_local": "ant_sac_adapt",
+    "sac/constant_shift": "ant_sac_family",
+    "sac/td_history_heat": "ant_sac_family",
+    "sac/auto_peak": "ant_sac_family"
+  },
+  "signatures": {
+    "sac/auto": "e70469fec2b18577da60376fa71dfe46b1326fa5380cd40b618ec25e9f2a7af5",
+    "sac/fixed_0.05": "481deb10e19f1d46fe8d269c846522fabd1550bf521156786058d96efc9ec7de",
+    "sac/support_6000_local": "2e4850790d895a741fa74276e2ad008e4a550e627289fd2ded0d03dec45bdb1a",
+    "sac/constant_shift": "b808cbc030529fc643b29ed1032df007ef68514709f02dadca6c6d96e1a01388",
+    "sac/td_history_heat": "e3e72280e8db7da57d8583ae7f1c3c995bff492ec08d45f1dd2be3fc5bcb065a",
+    "sac/auto_peak": "1ede3e04ae173694b68659fda3ae8f2ddea974b8be7dca76a1cfa1a4cb81cd55"
+  }
+}

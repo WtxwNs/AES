@@ -1,0 +1,14 @@
+{
+  "run": "hc_sac_blend_stationary",
+  "episodes": 180,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 36500,
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "sha256": {
+    "manifest.json": "6ffba5f18c0c75776269692292de0ea80d5cb6637a04398fa7d96864662bf012",
+    "curve.jsonl": "9caa94998079492156ef6cd213b255179ca54560f6035cae1b726b6d229569ed",
+    "summary.json": "79045dbbb2a529853464ff619e2cee61f6ff1f9077c641cfab8456d5af3e99e1",
+    "final.pt": "ff705229c1b3459459cc8d6c89f2e1ec7193bbd1612c88fe0a9c0c21296312bf"
+  }
+}

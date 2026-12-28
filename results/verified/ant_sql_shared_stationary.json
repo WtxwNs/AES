@@ -1,0 +1,14 @@
+{
+  "run": "ant_sql_shared_stationary",
+  "episodes": 140,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 18250,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "sha256": {
+    "manifest.json": "38790ddc2156a51651564c870abc7a9126657b2d87e2f895cce08c92312afa20",
+    "curve.jsonl": "184a8f18854d9f7d98442839eb2ffbb169d31952739a048ceb3173747d48e51c",
+    "summary.json": "aed9ece841c632aae730fce19703d7006d4850b709afeff27cdbca18934aa055",
+    "final.pt": "8cc3579b868ec8520a85ade0a9d189e2594d1472675b25025ead58c3d0e917ec"
+  }
+}

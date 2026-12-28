@@ -1,0 +1,72 @@
+{
+  "group": "walker2d_150k",
+  "config": {
+    "name": "peak_walker_sac",
+    "algo": "sac",
+    "task": "Walker2d-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "peak_shift",
+      "support_high"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 256,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "peak_shift"
+  },
+  "signatures": {
+    "sac/peak_shift": "02a146e08648c23bb32c0d9f48010e6e7e761ea5160ce786f69bd3bcd03c8422",
+    "sac/support_high": "9f9087f1d6d18907364efe66675ad7b4b244b1c3bb0d4a6c64b2e7f7960779c9"
+  },
+  "origins": {
+    "sac/peak_shift": "walker_sac_delay",
+    "sac/support_high": "walker_sac_support"
+  },
+  "selections": {
+    "保持全部领先的最高均值": {
+      "常规对照": "sac/auto",
+      "调优对照": "sac/auto_peak",
+      "AES": "sac/peak_shift"
+    },
+    "各任务四种漂移平均最高": {
+      "常规对照": "sac/auto",
+      "调优对照": "sac/auto_peak",
+      "AES": "sac/support_high"
+    },
+    "历史误差比共用参数": {
+      "常规对照": "sac/auto",
+      "调优对照": "sac/constant_shift",
+      "AES": "sac/td_history_heat"
+    }
+  }
+}

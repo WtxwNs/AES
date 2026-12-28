@@ -1,0 +1,14 @@
+{
+  "run": "humanoid_sac_joint_stationary",
+  "episodes": 120,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 36500,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "sha256": {
+    "manifest.json": "56ebe04a6ba340094b0bfbb17f64e1d0c2c2edf29433b7b2d41505ac750bc823",
+    "curve.jsonl": "ecd2eee2de9863eaea1a21f3661499fdf26ef270866c3c218ba13667194d80b6",
+    "summary.json": "2a5fa6f115e5edf9566e45843cf048a6468fef603eccaede1eb620c757fb63a8",
+    "final.pt": "2f46a588ba1d3b9f8a0234aa5d5f1c7352c3ac0e823fa47b6876d4fc57f3b45d"
+  }
+}

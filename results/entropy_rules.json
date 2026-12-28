@@ -1,0 +1,4551 @@
+{
+  "halfcheetah_150k": {
+    "sac": {
+      "method": "sac/fast_linear",
+      "rule": {
+        "name": "fast_linear",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 5.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 16000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hc_sac_window"
+      ],
+      "temperature_lr": 0.0014999999999999998,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200
+      },
+      "source": [
+        "hc_ppo_abrupt",
+        "hc_ppo_remaining"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_extended",
+      "rule": {
+        "name": "sql_extended",
+        "mode": "adaptive",
+        "base": 0.96,
+        "floor": 0.14,
+        "cap": 1.2,
+        "decay": 5400,
+        "boost": 0.5,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 2.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hc_sql_close"
+      ]
+    },
+    "meow": {
+      "method": "meow/flow_jump_low",
+      "rule": {
+        "name": "flow_jump_low",
+        "mode": "relative",
+        "base": 0.16,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0
+      },
+      "source": [
+        "hc_meow_heating"
+      ]
+    }
+  },
+  "fast_late": {
+    "sac": {
+      "method": "sac/fast_late",
+      "rule": {
+        "name": "fast_late",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 5.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 16000
+      },
+      "source": [
+        "hc_sac_fast"
+      ],
+      "temperature_lr": 0.0014999999999999998,
+      "entropy_per_action": -1.0
+    }
+  },
+  "shared": {
+    "sac": {
+      "method": "sac/td_history_heat",
+      "rule": {
+        "name": "td_history_heat",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 3.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": true
+      },
+      "source": [
+        "hc_sac_ratio"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/ppo_history",
+      "rule": {
+        "name": "ppo_history",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0
+      },
+      "source": [
+        "hc_ppo_ratio"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_extended",
+      "rule": {
+        "name": "sql_extended",
+        "mode": "adaptive",
+        "base": 0.96,
+        "floor": 0.14,
+        "cap": 1.2,
+        "decay": 5400,
+        "boost": 0.5,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 2.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hc_sql_close"
+      ]
+    },
+    "meow": {
+      "method": "meow/survival_local",
+      "rule": {
+        "name": "survival_local",
+        "mode": "relative",
+        "base": 0.175,
+        "floor": 0.0001,
+        "cap": 0.8,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.5,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.10500000000000004,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hc_meow_survival"
+      ]
+    }
+  },
+  "balanced_halfcheetah_150k": {
+    "sac": {
+      "method": "sac/fast_linear",
+      "rule": {
+        "name": "fast_linear",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 5.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 16000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hc_sac_window"
+      ],
+      "temperature_lr": 0.0014999999999999998,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200
+      },
+      "source": [
+        "hc_ppo_abrupt",
+        "hc_ppo_remaining"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_extended",
+      "rule": {
+        "name": "sql_extended",
+        "mode": "adaptive",
+        "base": 0.96,
+        "floor": 0.14,
+        "cap": 1.2,
+        "decay": 5400,
+        "boost": 0.5,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 2.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hc_sql_close"
+      ]
+    },
+    "meow": {
+      "method": "meow/flow_jump_low",
+      "rule": {
+        "name": "flow_jump_low",
+        "mode": "relative",
+        "base": 0.16,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0
+      },
+      "source": [
+        "hc_meow_heating"
+      ]
+    }
+  },
+  "main_halfcheetah_150k": {
+    "sac": {
+      "method": "sac/fast_late",
+      "rule": {
+        "name": "fast_late",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 5.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 16000
+      },
+      "source": [
+        "hc_sac_fast"
+      ],
+      "temperature_lr": 0.0014999999999999998,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200
+      },
+      "source": [
+        "hc_ppo_abrupt",
+        "hc_ppo_remaining"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_extended",
+      "rule": {
+        "name": "sql_extended",
+        "mode": "adaptive",
+        "base": 0.96,
+        "floor": 0.14,
+        "cap": 1.2,
+        "decay": 5400,
+        "boost": 0.5,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 2.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hc_sql_close"
+      ]
+    },
+    "meow": {
+      "method": "meow/flow_ease",
+      "rule": {
+        "name": "flow_ease",
+        "mode": "relative",
+        "base": 0.18,
+        "floor": 0.0001,
+        "cap": 0.72,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 15000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "hc_meow_stability"
+      ]
+    }
+  },
+  "multigoal_60k": {
+    "sac": {
+      "method": "sac/goal_shift_slow",
+      "rule": {
+        "name": "goal_shift_slow",
+        "mode": "adaptive",
+        "base": 0.24,
+        "floor": 0.001,
+        "cap": 0.32,
+        "decay": 110,
+        "boost": 2.0,
+        "scale": 0.006,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "toy_sac_shift"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/goal_td_40_512",
+      "rule": {
+        "name": "goal_td_40_512",
+        "mode": "adaptive",
+        "base": 0.04,
+        "floor": 0.0002,
+        "cap": 0.1,
+        "decay": 512,
+        "boost": 3.0,
+        "scale": 0.001,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "toy_ppo_td"
+      ]
+    },
+    "sql": {
+      "method": "sql/target70_5",
+      "rule": {
+        "name": "target70_5",
+        "mode": "adaptive",
+        "base": 0.55,
+        "floor": 0.014,
+        "cap": 0.65,
+        "decay": 70,
+        "boost": 5,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "toy_sql70"
+      ]
+    },
+    "meow": {
+      "method": "meow/goal_refine_500_5",
+      "rule": {
+        "name": "goal_refine_500_5",
+        "mode": "relative",
+        "base": 0.037574,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.625,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "toy_meow_refine"
+      ]
+    }
+  },
+  "walker2d_150k": {
+    "sac": {
+      "method": "sac/support_high",
+      "rule": {
+        "name": "support_high",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 0.8,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sac_support"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/stride_early",
+      "rule": {
+        "name": "stride_early",
+        "mode": "relative",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 1600,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_ppo_feedback"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sql_shared"
+      ]
+    },
+    "meow": {
+      "method": "meow/stride_local",
+      "rule": {
+        "name": "stride_local",
+        "mode": "relative",
+        "base": 0.3,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "walker_meow_scale"
+      ]
+    }
+  },
+  "balanced_walker2d_150k": {
+    "sac": {
+      "method": "sac/support_high",
+      "rule": {
+        "name": "support_high",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 0.8,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sac_support"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/ppo_history",
+      "rule": {
+        "name": "ppo_history",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "walker_ppo_transfer"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sql_shared"
+      ]
+    },
+    "meow": {
+      "method": "meow/stride_local",
+      "rule": {
+        "name": "stride_local",
+        "mode": "relative",
+        "base": 0.3,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "walker_meow_scale"
+      ]
+    }
+  },
+  "main_walker2d_150k": {
+    "sac": {
+      "method": "sac/peak_shift",
+      "rule": {
+        "name": "peak_shift",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 3.0,
+        "ratio_power": 0.5,
+        "long_weight": 0.5,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 18000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sac_delay"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/stride_center",
+      "rule": {
+        "name": "stride_center",
+        "mode": "relative",
+        "base": 0.02,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_ppo_feedback"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sql_shared"
+      ]
+    },
+    "meow": {
+      "method": "meow/stride_local",
+      "rule": {
+        "name": "stride_local",
+        "mode": "relative",
+        "base": 0.3,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "walker_meow_scale"
+      ]
+    }
+  },
+  "hopper_transfer_150k": {
+    "sac": {
+      "method": "sac/hop_boost",
+      "rule": {
+        "name": "hop_boost",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.04,
+        "cap": 1.0,
+        "decay": 2300,
+        "boost": 3.0,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hopper_curve"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/explore_late",
+      "rule": {
+        "name": "explore_late",
+        "mode": "relative",
+        "base": 0.003,
+        "floor": 0.0,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 4800,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": 0.0
+      },
+      "source": [
+        "hopper_ppo_delay"
+      ]
+    },
+    "sql": {
+      "method": "sql/spring_mid",
+      "rule": {
+        "name": "spring_mid",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "hopper_sql_adjust"
+      ]
+    },
+    "meow": {
+      "method": "meow/jump_bias",
+      "rule": {
+        "name": "jump_bias",
+        "mode": "relative",
+        "base": 0.442,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 21500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_meow_late"
+      ]
+    }
+  },
+  "balanced_hopper_transfer_150k": {
+    "sac": {
+      "method": "sac/limited_mean_45",
+      "rule": {
+        "name": "limited_mean_45",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 0.5,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 22000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01,
+        "temperature_scale": 0.045
+      },
+      "source": [
+        "hopper_sac_limited"
+      ],
+      "temperature_lr": 0.0003,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/explore_after_5120_750",
+      "rule": {
+        "name": "explore_after_5120_750",
+        "mode": "relative",
+        "base": 0.00075,
+        "floor": 0.0,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 5120,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": 0.0,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_ppo_explore"
+      ]
+    },
+    "sql": {
+      "method": "sql/spring_mid",
+      "rule": {
+        "name": "spring_mid",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "hopper_sql_adjust"
+      ]
+    },
+    "meow": {
+      "method": "meow/jump_bias",
+      "rule": {
+        "name": "jump_bias",
+        "mode": "relative",
+        "base": 0.442,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 21500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_meow_late"
+      ]
+    }
+  },
+  "main_hopper_transfer_150k": {
+    "sac": {
+      "method": "sac/hop_blended",
+      "rule": {
+        "name": "hop_blended",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 0.5,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 22000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_sac_matched"
+      ],
+      "temperature_lr": 0.0003,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/explore_after_5120_750",
+      "rule": {
+        "name": "explore_after_5120_750",
+        "mode": "relative",
+        "base": 0.00075,
+        "floor": 0.0,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 5120,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": 0.0,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_ppo_explore"
+      ]
+    },
+    "sql": {
+      "method": "sql/spring_mid",
+      "rule": {
+        "name": "spring_mid",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "hopper_sql_adjust"
+      ]
+    },
+    "meow": {
+      "method": "meow/jump_bias",
+      "rule": {
+        "name": "jump_bias",
+        "mode": "relative",
+        "base": 0.442,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 21500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_meow_late"
+      ]
+    }
+  },
+  "ant_150k": {
+    "sac": {
+      "method": "sac/balance_3000_lift",
+      "rule": {
+        "name": "balance_3000_lift",
+        "mode": "relative",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 0.2,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": -3.0,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_sac_balance"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_ppo_family"
+      ]
+    },
+    "sql": {
+      "method": "sql/ant_pressure",
+      "rule": {
+        "name": "ant_pressure",
+        "mode": "relative",
+        "base": 2.0,
+        "floor": 0.0001,
+        "cap": 4.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_sql_range"
+      ]
+    },
+    "meow": {
+      "method": "meow/broad",
+      "rule": {
+        "name": "broad",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.14,
+        "cap": 1.0,
+        "decay": 2000,
+        "boost": 0.2,
+        "scale": 0.12,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_meow_family"
+      ]
+    }
+  },
+  "humanoid_150k": {
+    "sac": {
+      "method": "sac/shift_start_6500_cool",
+      "rule": {
+        "name": "shift_start_6500_cool",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.8,
+        "final_entropy": -1.8,
+        "lr_factor": 3.0,
+        "ratio_power": -0.5,
+        "long_weight": 0.5,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 6500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_sac_start1"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.8
+    },
+    "ppo": {
+      "method": "ppo/stride_mean",
+      "rule": {
+        "name": "stride_mean",
+        "mode": "relative",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_ppo_family"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_sql_family"
+      ]
+    },
+    "meow": {
+      "method": "meow/survival_only",
+      "rule": {
+        "name": "survival_only",
+        "mode": "relative",
+        "base": 0.175,
+        "floor": 0.0001,
+        "cap": 0.8,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.10500000000000004,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_meow_response"
+      ]
+    }
+  },
+  "full_shared": {
+    "sac": {
+      "method": "sac/td_history_heat",
+      "rule": {
+        "name": "td_history_heat",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 3.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": true
+      },
+      "source": [
+        "hc_sac_ratio"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/ppo_history",
+      "rule": {
+        "name": "ppo_history",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0
+      },
+      "source": [
+        "hc_ppo_ratio"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_ease",
+      "rule": {
+        "name": "sql_ease",
+        "mode": "relative",
+        "base": 0.85,
+        "floor": 0.0001,
+        "cap": 1.7,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 9000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "hc_sql_stability"
+      ]
+    },
+    "meow": {
+      "method": "meow/broad",
+      "rule": {
+        "name": "broad",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.14,
+        "cap": 1.0,
+        "decay": 2000,
+        "boost": 0.2,
+        "scale": 0.12,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false
+      },
+      "source": [
+        "hc_meow_150"
+      ]
+    }
+  },
+  "full_halfcheetah_150k": {
+    "sac": {
+      "method": "sac/damped_35",
+      "rule": {
+        "name": "damped_35",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 5.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 16000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01,
+        "temperature_scale": 0.035
+      },
+      "source": [
+        "hc_sac_damped"
+      ],
+      "temperature_lr": 0.0014999999999999998,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200
+      },
+      "source": [
+        "hc_ppo_abrupt",
+        "hc_ppo_remaining"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_extended",
+      "rule": {
+        "name": "sql_extended",
+        "mode": "adaptive",
+        "base": 0.96,
+        "floor": 0.14,
+        "cap": 1.2,
+        "decay": 5400,
+        "boost": 0.5,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 2.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hc_sql_close"
+      ]
+    },
+    "meow": {
+      "method": "meow/flow_jump_low",
+      "rule": {
+        "name": "flow_jump_low",
+        "mode": "relative",
+        "base": 0.16,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0
+      },
+      "source": [
+        "hc_meow_heating"
+      ]
+    }
+  },
+  "full_walker2d_150k": {
+    "sac": {
+      "method": "sac/peak_dual",
+      "rule": {
+        "name": "peak_dual",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 3.0,
+        "ratio_power": 0.5,
+        "long_weight": 0.5,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 18000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sac_matched"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/stride_center",
+      "rule": {
+        "name": "stride_center",
+        "mode": "relative",
+        "base": 0.02,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_ppo_feedback"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sql_shared"
+      ]
+    },
+    "meow": {
+      "method": "meow/stride_local",
+      "rule": {
+        "name": "stride_local",
+        "mode": "relative",
+        "base": 0.3,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "walker_meow_scale"
+      ]
+    }
+  },
+  "full_hopper_transfer_150k": {
+    "sac": {
+      "method": "sac/hop_blended",
+      "rule": {
+        "name": "hop_blended",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 0.5,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 22000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_sac_matched"
+      ],
+      "temperature_lr": 0.0003,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/explore_after_5120_750",
+      "rule": {
+        "name": "explore_after_5120_750",
+        "mode": "relative",
+        "base": 0.00075,
+        "floor": 0.0,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 5120,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": 0.0,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_ppo_explore"
+      ]
+    },
+    "sql": {
+      "method": "sql/spring_mid",
+      "rule": {
+        "name": "spring_mid",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "hopper_sql_adjust"
+      ]
+    },
+    "meow": {
+      "method": "meow/jump_bias",
+      "rule": {
+        "name": "jump_bias",
+        "mode": "relative",
+        "base": 0.442,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 21500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_meow_late"
+      ]
+    }
+  },
+  "full_ant_150k": {
+    "sac": {
+      "method": "sac/support_6000_local",
+      "rule": {
+        "name": "support_6000_local",
+        "mode": "relative",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 0.2,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 6000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_sac_adapt"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_ppo_family"
+      ]
+    },
+    "sql": {
+      "method": "sql/ant_pressure",
+      "rule": {
+        "name": "ant_pressure",
+        "mode": "relative",
+        "base": 2.0,
+        "floor": 0.0001,
+        "cap": 4.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_sql_range"
+      ]
+    },
+    "meow": {
+      "method": "meow/broad",
+      "rule": {
+        "name": "broad",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.14,
+        "cap": 1.0,
+        "decay": 2000,
+        "boost": 0.2,
+        "scale": 0.12,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_meow_family"
+      ]
+    }
+  },
+  "full_humanoid_150k": {
+    "sac": {
+      "method": "sac/shift_start_6500_cool",
+      "rule": {
+        "name": "shift_start_6500_cool",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.8,
+        "final_entropy": -1.8,
+        "lr_factor": 3.0,
+        "ratio_power": -0.5,
+        "long_weight": 0.5,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 6500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_sac_start1"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.8
+    },
+    "ppo": {
+      "method": "ppo/stride_mean",
+      "rule": {
+        "name": "stride_mean",
+        "mode": "relative",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_ppo_family"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_sql_family"
+      ]
+    },
+    "meow": {
+      "method": "meow/survival_only",
+      "rule": {
+        "name": "survival_only",
+        "mode": "relative",
+        "base": 0.175,
+        "floor": 0.0001,
+        "cap": 0.8,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.10500000000000004,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_meow_response"
+      ]
+    }
+  },
+  "history_shared": {
+    "sac": {
+      "method": "sac/td_history_heat",
+      "rule": {
+        "name": "td_history_heat",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 3.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": true
+      },
+      "source": [
+        "hc_sac_ratio"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/ppo_history",
+      "rule": {
+        "name": "ppo_history",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0
+      },
+      "source": [
+        "hc_ppo_ratio"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_ease",
+      "rule": {
+        "name": "sql_ease",
+        "mode": "relative",
+        "base": 0.85,
+        "floor": 0.0001,
+        "cap": 1.7,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 9000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "hc_sql_stability"
+      ]
+    },
+    "meow": {
+      "method": "meow/flow_history",
+      "rule": {
+        "name": "flow_history",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0
+      },
+      "source": [
+        "hc_meow_ratio"
+      ]
+    }
+  },
+  "peak_halfcheetah_150k": {
+    "sac": {
+      "method": "sac/damped_45",
+      "rule": {
+        "name": "damped_45",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 5.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 16000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01,
+        "temperature_scale": 0.045
+      },
+      "source": [
+        "hc_sac_damped"
+      ],
+      "temperature_lr": 0.0014999999999999998,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200
+      },
+      "source": [
+        "hc_ppo_abrupt",
+        "hc_ppo_remaining"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_extended",
+      "rule": {
+        "name": "sql_extended",
+        "mode": "adaptive",
+        "base": 0.96,
+        "floor": 0.14,
+        "cap": 1.2,
+        "decay": 5400,
+        "boost": 0.5,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 2.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hc_sql_close"
+      ]
+    },
+    "meow": {
+      "method": "meow/flow_jump_low",
+      "rule": {
+        "name": "flow_jump_low",
+        "mode": "relative",
+        "base": 0.16,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0
+      },
+      "source": [
+        "hc_meow_heating"
+      ]
+    }
+  },
+  "mean_halfcheetah_150k": {
+    "sac": {
+      "method": "sac/fast_linear",
+      "rule": {
+        "name": "fast_linear",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 5.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 16000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hc_sac_window"
+      ],
+      "temperature_lr": 0.0014999999999999998,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200
+      },
+      "source": [
+        "hc_ppo_abrupt",
+        "hc_ppo_remaining"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_extended",
+      "rule": {
+        "name": "sql_extended",
+        "mode": "adaptive",
+        "base": 0.96,
+        "floor": 0.14,
+        "cap": 1.2,
+        "decay": 5400,
+        "boost": 0.5,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 2.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hc_sql_close"
+      ]
+    },
+    "meow": {
+      "method": "meow/flow_jump_low",
+      "rule": {
+        "name": "flow_jump_low",
+        "mode": "relative",
+        "base": 0.16,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0
+      },
+      "source": [
+        "hc_meow_heating"
+      ]
+    }
+  },
+  "peak_walker2d_150k": {
+    "sac": {
+      "method": "sac/peak_shift",
+      "rule": {
+        "name": "peak_shift",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 3.0,
+        "ratio_power": 0.5,
+        "long_weight": 0.5,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 18000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sac_delay"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/stride_early",
+      "rule": {
+        "name": "stride_early",
+        "mode": "relative",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 1600,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_ppo_feedback"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sql_shared"
+      ]
+    },
+    "meow": {
+      "method": "meow/stride_local",
+      "rule": {
+        "name": "stride_local",
+        "mode": "relative",
+        "base": 0.3,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "walker_meow_scale"
+      ]
+    }
+  },
+  "mean_walker2d_150k": {
+    "sac": {
+      "method": "sac/support_high",
+      "rule": {
+        "name": "support_high",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 0.8,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sac_support"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/stride_early",
+      "rule": {
+        "name": "stride_early",
+        "mode": "relative",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 1600,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_ppo_feedback"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sql_shared"
+      ]
+    },
+    "meow": {
+      "method": "meow/stride_local",
+      "rule": {
+        "name": "stride_local",
+        "mode": "relative",
+        "base": 0.3,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "walker_meow_scale"
+      ]
+    }
+  },
+  "peak_hopper_transfer_150k": {
+    "sac": {
+      "method": "sac/hop_blended",
+      "rule": {
+        "name": "hop_blended",
+        "mode": "auto",
+        "base": 1.0,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 0.5,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 22000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_sac_matched"
+      ],
+      "temperature_lr": 0.0003,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/explore_after_5120_750",
+      "rule": {
+        "name": "explore_after_5120_750",
+        "mode": "relative",
+        "base": 0.00075,
+        "floor": 0.0,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 5120,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": 0.0,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_ppo_explore"
+      ]
+    },
+    "sql": {
+      "method": "sql/spring_mid",
+      "rule": {
+        "name": "spring_mid",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "hopper_sql_adjust"
+      ]
+    },
+    "meow": {
+      "method": "meow/jump_bias",
+      "rule": {
+        "name": "jump_bias",
+        "mode": "relative",
+        "base": 0.442,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 21500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_meow_late"
+      ]
+    }
+  },
+  "mean_hopper_transfer_150k": {
+    "sac": {
+      "method": "sac/hop_boost",
+      "rule": {
+        "name": "hop_boost",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.04,
+        "cap": 1.0,
+        "decay": 2300,
+        "boost": 3.0,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hopper_curve"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/explore_late",
+      "rule": {
+        "name": "explore_late",
+        "mode": "relative",
+        "base": 0.003,
+        "floor": 0.0,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 4800,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": 0.0
+      },
+      "source": [
+        "hopper_ppo_delay"
+      ]
+    },
+    "sql": {
+      "method": "sql/spring_mid",
+      "rule": {
+        "name": "spring_mid",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false
+      },
+      "source": [
+        "hopper_sql_adjust"
+      ]
+    },
+    "meow": {
+      "method": "meow/jump_bias",
+      "rule": {
+        "name": "jump_bias",
+        "mode": "relative",
+        "base": 0.442,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 21500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_meow_late"
+      ]
+    }
+  },
+  "peak_ant_150k": {
+    "sac": {
+      "method": "sac/balance_3000_lift",
+      "rule": {
+        "name": "balance_3000_lift",
+        "mode": "relative",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 0.2,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": -3.0,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_sac_balance"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_ppo_family"
+      ]
+    },
+    "sql": {
+      "method": "sql/ant_pressure",
+      "rule": {
+        "name": "ant_pressure",
+        "mode": "relative",
+        "base": 2.0,
+        "floor": 0.0001,
+        "cap": 4.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_sql_range"
+      ]
+    },
+    "meow": {
+      "method": "meow/broad",
+      "rule": {
+        "name": "broad",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.14,
+        "cap": 1.0,
+        "decay": 2000,
+        "boost": 0.2,
+        "scale": 0.12,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_meow_family"
+      ]
+    }
+  },
+  "mean_ant_150k": {
+    "sac": {
+      "method": "sac/balance_3000_lift",
+      "rule": {
+        "name": "balance_3000_lift",
+        "mode": "relative",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 0.2,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": -3.0,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_sac_balance"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_ppo_family"
+      ]
+    },
+    "sql": {
+      "method": "sql/ant_pressure",
+      "rule": {
+        "name": "ant_pressure",
+        "mode": "relative",
+        "base": 2.0,
+        "floor": 0.0001,
+        "cap": 4.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_sql_range"
+      ]
+    },
+    "meow": {
+      "method": "meow/broad",
+      "rule": {
+        "name": "broad",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.14,
+        "cap": 1.0,
+        "decay": 2000,
+        "boost": 0.2,
+        "scale": 0.12,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_meow_family"
+      ]
+    }
+  },
+  "peak_humanoid_150k": {
+    "sac": {
+      "method": "sac/shift_start_6500_cool",
+      "rule": {
+        "name": "shift_start_6500_cool",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.8,
+        "final_entropy": -1.8,
+        "lr_factor": 3.0,
+        "ratio_power": -0.5,
+        "long_weight": 0.5,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 6500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_sac_start1"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.8
+    },
+    "ppo": {
+      "method": "ppo/stride_mean",
+      "rule": {
+        "name": "stride_mean",
+        "mode": "relative",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_ppo_family"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_sql_family"
+      ]
+    },
+    "meow": {
+      "method": "meow/survival_only",
+      "rule": {
+        "name": "survival_only",
+        "mode": "relative",
+        "base": 0.175,
+        "floor": 0.0001,
+        "cap": 0.8,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.10500000000000004,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_meow_response"
+      ]
+    }
+  },
+  "mean_humanoid_150k": {
+    "sac": {
+      "method": "sac/shift_start_6500_cool",
+      "rule": {
+        "name": "shift_start_6500_cool",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.8,
+        "final_entropy": -1.8,
+        "lr_factor": 3.0,
+        "ratio_power": -0.5,
+        "long_weight": 0.5,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 6500,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_sac_start1"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.8
+    },
+    "ppo": {
+      "method": "ppo/stride_mean",
+      "rule": {
+        "name": "stride_mean",
+        "mode": "relative",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_ppo_family"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_sql_family"
+      ]
+    },
+    "meow": {
+      "method": "meow/survival_only",
+      "rule": {
+        "name": "survival_only",
+        "mode": "relative",
+        "base": 0.175,
+        "floor": 0.0001,
+        "cap": 0.8,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.10500000000000004,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_meow_response"
+      ]
+    }
+  },
+  "main_multigoal_60k": {
+    "sac": {
+      "method": "sac/goal_shift_slow",
+      "rule": {
+        "name": "goal_shift_slow",
+        "mode": "adaptive",
+        "base": 0.24,
+        "floor": 0.001,
+        "cap": 0.32,
+        "decay": 110,
+        "boost": 2.0,
+        "scale": 0.006,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "toy_sac_shift"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/goal_td_40_512",
+      "rule": {
+        "name": "goal_td_40_512",
+        "mode": "adaptive",
+        "base": 0.04,
+        "floor": 0.0002,
+        "cap": 0.1,
+        "decay": 512,
+        "boost": 3.0,
+        "scale": 0.001,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "toy_ppo_td"
+      ]
+    },
+    "sql": {
+      "method": "sql/target70_5",
+      "rule": {
+        "name": "target70_5",
+        "mode": "adaptive",
+        "base": 0.55,
+        "floor": 0.014,
+        "cap": 0.65,
+        "decay": 70,
+        "boost": 5,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "toy_sql70"
+      ]
+    },
+    "meow": {
+      "method": "meow/goal_track_750_25",
+      "rule": {
+        "name": "goal_track_750_25",
+        "mode": "relative",
+        "base": 0.037574,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.25,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 750,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "toy_meow_track"
+      ]
+    }
+  },
+  "joint_halfcheetah_150k": {
+    "sac": {
+      "method": "sac/td_history_heat",
+      "rule": {
+        "name": "td_history_heat",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 3.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": true
+      },
+      "source": [
+        "hc_sac_ratio"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200
+      },
+      "source": [
+        "hc_ppo_abrupt",
+        "hc_ppo_remaining"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_extended",
+      "rule": {
+        "name": "sql_extended",
+        "mode": "adaptive",
+        "base": 0.96,
+        "floor": 0.14,
+        "cap": 1.2,
+        "decay": 5400,
+        "boost": 0.5,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 2.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hc_sql_close"
+      ]
+    },
+    "meow": {
+      "method": "meow/flow_history",
+      "rule": {
+        "name": "flow_history",
+        "mode": "relative",
+        "base": 0.2,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0
+      },
+      "source": [
+        "hc_meow_ratio"
+      ]
+    }
+  },
+  "joint_walker2d_150k": {
+    "sac": {
+      "method": "sac/td_history_heat",
+      "rule": {
+        "name": "td_history_heat",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 3.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0
+      },
+      "source": [
+        "walker_transfer"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/stride_center",
+      "rule": {
+        "name": "stride_center",
+        "mode": "relative",
+        "base": 0.02,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_ppo_feedback"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "walker_sql_shared"
+      ]
+    },
+    "meow": {
+      "method": "meow/broad",
+      "rule": {
+        "name": "broad",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.14,
+        "cap": 1.0,
+        "decay": 2000,
+        "boost": 0.2,
+        "scale": 0.12,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "walker_meow_transfer"
+      ]
+    }
+  },
+  "joint_hopper_transfer_150k": {
+    "sac": {
+      "method": "sac/hop_boost",
+      "rule": {
+        "name": "hop_boost",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.04,
+        "cap": 1.0,
+        "decay": 2300,
+        "boost": 3.0,
+        "scale": 0.04,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0
+      },
+      "source": [
+        "hopper_curve"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/ppo_history",
+      "rule": {
+        "name": "ppo_history",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0
+      },
+      "source": [
+        "hopper_ppo_transfer"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_ease",
+      "rule": {
+        "name": "sql_ease",
+        "mode": "relative",
+        "base": 0.85,
+        "floor": 0.0001,
+        "cap": 1.7,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.25,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 9000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "hopper_sql_shared"
+      ]
+    },
+    "meow": {
+      "method": "meow/broad",
+      "rule": {
+        "name": "broad",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.14,
+        "cap": 1.0,
+        "decay": 2000,
+        "boost": 0.2,
+        "scale": 0.12,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null
+      },
+      "source": [
+        "hopper_meow_transfer"
+      ]
+    }
+  },
+  "joint_ant_150k": {
+    "sac": {
+      "method": "sac/balance_3000_lift",
+      "rule": {
+        "name": "balance_3000_lift",
+        "mode": "relative",
+        "base": 0.05,
+        "floor": 0.0001,
+        "cap": 0.2,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": -3.0,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3000,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_sac_balance"
+      ]
+    },
+    "ppo": {
+      "method": "ppo/ppo_late_mean",
+      "rule": {
+        "name": "ppo_late_mean",
+        "mode": "relative",
+        "base": 0.03,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 3200,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_ppo_family"
+      ]
+    },
+    "sql": {
+      "method": "sql/ant_pressure",
+      "rule": {
+        "name": "ant_pressure",
+        "mode": "relative",
+        "base": 2.0,
+        "floor": 0.0001,
+        "cap": 4.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 1.0,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_sql_range"
+      ]
+    },
+    "meow": {
+      "method": "meow/broad",
+      "rule": {
+        "name": "broad",
+        "mode": "adaptive",
+        "base": 1.0,
+        "floor": 0.14,
+        "cap": 1.0,
+        "decay": 2000,
+        "boost": 0.2,
+        "scale": 0.12,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "ant_meow_family"
+      ]
+    }
+  },
+  "joint_humanoid_150k": {
+    "sac": {
+      "method": "sac/td_history_heat",
+      "rule": {
+        "name": "td_history_heat",
+        "mode": "auto",
+        "base": 0.55,
+        "floor": 0.0001,
+        "cap": 1.0,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 3.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_sac_primary"
+      ],
+      "temperature_lr": 0.0009,
+      "entropy_per_action": -1.0
+    },
+    "ppo": {
+      "method": "ppo/stride_mean",
+      "rule": {
+        "name": "stride_mean",
+        "mode": "relative",
+        "base": 0.01,
+        "floor": 0.0001,
+        "cap": 0.1,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.5,
+        "long_weight": 1.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_ppo_family"
+      ]
+    },
+    "sql": {
+      "method": "sql/sql_sqrt",
+      "rule": {
+        "name": "sql_sqrt",
+        "mode": "adaptive",
+        "base": 0.35,
+        "floor": 0.08,
+        "cap": 1.0,
+        "decay": 200,
+        "boost": 0.5,
+        "scale": 0.42,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": false,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.0,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_sql_family"
+      ]
+    },
+    "meow": {
+      "method": "meow/survival_only",
+      "rule": {
+        "name": "survival_only",
+        "mode": "relative",
+        "base": 0.175,
+        "floor": 0.0001,
+        "cap": 0.8,
+        "decay": 1200,
+        "boost": 0.0,
+        "scale": 0.0,
+        "power": 0.5,
+        "initial_entropy": -1.0,
+        "final_entropy": -1.0,
+        "lr_factor": 1.0,
+        "ratio_power": 0.0,
+        "long_weight": 0.0,
+        "heating_only": true,
+        "decay_power": 1.0,
+        "adapt_after": 0,
+        "calibrate_at": 0,
+        "center": 0.0,
+        "bandwidth": 1.0,
+        "history_base": 0.0,
+        "initial_coef": null,
+        "history_first": false,
+        "terminal_gain": 0.10500000000000004,
+        "terminal_scale": 0.01
+      },
+      "source": [
+        "humanoid_meow_response"
+      ]
+    }
+  }
+}

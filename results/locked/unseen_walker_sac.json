@@ -1,0 +1,71 @@
+{
+  "group": "walker2d_150k",
+  "config": {
+    "name": "unseen_walker_sac",
+    "algo": "sac",
+    "task": "Walker2d-v4",
+    "steps": 150000,
+    "seeds": [
+      17
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "auto",
+      "auto_peak",
+      "constant_shift",
+      "td_history_heat"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 256,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 17,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "auto",
+    "segments": 6
+  },
+  "methods": {
+    "常规对照": "sac/auto",
+    "逐任务调优对照": "sac/auto_peak",
+    "共用调优对照": "sac/constant_shift",
+    "联合筛选AES": "sac/td_history_heat",
+    "共用AES": "sac/td_history_heat",
+    "联合筛选关闭反馈": "sac/auto_peak",
+    "共用关闭反馈": "sac/auto_peak"
+  },
+  "origins": {
+    "sac/auto": "walker_transfer",
+    "sac/auto_peak": "walker_transfer",
+    "sac/constant_shift": "walker_sac_transfer",
+    "sac/td_history_heat": "walker_transfer"
+  },
+  "signatures": {
+    "sac/auto": "ffd27f5c6718da45900483435233e5fd90e75c88484f777df9cf77eb92499aaa",
+    "sac/auto_peak": "2005d33ee7ed0f91032577f5cb149ee948de18e8ce0260e1069ca8d6b218d298",
+    "sac/constant_shift": "d334e2d9c04b0ae6eee04c8449f554a1d54d3556f2c27a450ae23f09c7828d10",
+    "sac/td_history_heat": "e15bb2a726ad7bb7edc94141db9bbb8ef83cd8d197e5151c2daea8eccb792461"
+  },
+  "unseen": true
+}

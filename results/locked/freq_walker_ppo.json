@@ -1,0 +1,81 @@
+{
+  "group": "walker2d_150k",
+  "config": {
+    "name": "freq_walker_ppo",
+    "algo": "ppo",
+    "task": "Walker2d-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0",
+      "fixed_0.01",
+      "stride_center",
+      "fixed_0.02",
+      "fixed_0.03",
+      "ppo_history"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 10,
+    "warmup": 0,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 64,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0",
+    "segments": 10
+  },
+  "profiles": {
+    "逐任务选参": {
+      "常规对照": "ppo/fixed_0",
+      "调优对照": "ppo/fixed_0.01",
+      "AES": "ppo/stride_center",
+      "关闭反馈": "ppo/fixed_0.02"
+    },
+    "跨任务共用参数": {
+      "常规对照": "ppo/fixed_0",
+      "调优对照": "ppo/fixed_0.03",
+      "AES": "ppo/ppo_history",
+      "关闭反馈": "ppo/fixed_0.03"
+    }
+  },
+  "origins": {
+    "ppo/fixed_0": "walker_ppo_transfer",
+    "ppo/fixed_0.01": "walker_ppo_transfer",
+    "ppo/stride_center": "walker_ppo_feedback",
+    "ppo/fixed_0.02": "walker_ppo_center",
+    "ppo/fixed_0.03": "walker_ppo_transfer",
+    "ppo/ppo_history": "walker_ppo_transfer"
+  },
+  "signatures": {
+    "ppo/fixed_0": "40dce2aeb8aab2f99817b0ba4720d3993d782f75e49396082a55f31107d7de98",
+    "ppo/fixed_0.01": "c856a02b30d12bd6b453b9a7cfe19e2ea549f92fab93bc9d992f88d8d7677920",
+    "ppo/stride_center": "43dc1f6ae6d47d697488999ff90c6fe8d6ead1846855d3e30839611b7243e972",
+    "ppo/fixed_0.02": "bda6bb0d643e49a39bc3fed59abf3777d9a90762139e218ef4399370d9fa1de8",
+    "ppo/fixed_0.03": "08d95bb4ce2595f2fbf42e344fa13c91c85a8360b841e71e488127e62d56fa29",
+    "ppo/ppo_history": "0e5538f173058419e648bd0dfd49bcda9c20f6ec07798f420d48436d27d9a4ce"
+  }
+}

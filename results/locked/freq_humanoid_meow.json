@@ -1,0 +1,81 @@
+{
+  "group": "humanoid_150k",
+  "config": {
+    "name": "freq_humanoid_meow",
+    "algo": "meow",
+    "task": "Humanoid-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0.2",
+      "fixed_0.3",
+      "survival_only",
+      "fixed_0.175",
+      "broad",
+      "broad_time"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 128,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0005,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0.2",
+    "segments": 10
+  },
+  "profiles": {
+    "逐任务选参": {
+      "常规对照": "meow/fixed_0.2",
+      "调优对照": "meow/fixed_0.3",
+      "AES": "meow/survival_only",
+      "关闭反馈": "meow/fixed_0.175"
+    },
+    "跨任务共用参数": {
+      "常规对照": "meow/fixed_0.2",
+      "调优对照": "meow/fixed_0.3",
+      "AES": "meow/broad",
+      "关闭反馈": "meow/broad_time"
+    }
+  },
+  "origins": {
+    "meow/fixed_0.2": "humanoid_meow_base",
+    "meow/fixed_0.3": "humanoid_meow_local",
+    "meow/survival_only": "humanoid_meow_response",
+    "meow/fixed_0.175": "humanoid_meow_response",
+    "meow/broad": "humanoid_meow_heat",
+    "meow/broad_time": "ant_meow_decay"
+  },
+  "signatures": {
+    "meow/fixed_0.2": "3129f6d47a2bbf88f60c7bd75f96483c6bc7f796eb5783fcec860d7a4bf88fd6",
+    "meow/fixed_0.3": "41367877bea7b897cf9b7da0ca5f74da4eb4659a911e4141c0a3a6871b80522a",
+    "meow/survival_only": "2baa538e62de9d5707c20be6b633c13bdf9c295a55e7834e7a14f5b76be74197",
+    "meow/fixed_0.175": "8d2bdd22d6b2cc238b23794450a7d95efe02356bfac4f91d18a53a336a742191",
+    "meow/broad": "e724f6ff14e511acb63f18a3eacc5aa26d09fef83e16b5c1c75267c08472505d",
+    "meow/broad_time": "c327e66a841f2425b3be61920ab0c219e8d1b818b2104f91e95442201fea28c6"
+  }
+}

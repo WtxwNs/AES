@@ -1,123 +1,104 @@
-# Tracking Drift: Adaptive Entropy Scheduling (AES)
+# Tracking Drift · Adaptive Entropy Scheduling (AES)
 
-Code for *Tracking Drift: Variation-Aware Entropy Scheduling for Non-Stationary
-Reinforcement Learning* ([paper](https://arxiv.org/abs/2601.19624)).
+[结果说明](RESULTS.md) · [两个留出种子的共用参数 AUC](results/共用参数留出种子等权AUC.csv) · [漂移平均 AUC 总表](results/漂移平均AUC总表.csv) · [五个 MuJoCo 任务](results/五任务/AUC主表.csv) · [MultiGoal](results/multigoal_60k/AUC主表.csv)
 
-AES uses the 0.9 quantile of absolute TD residuals, EMA smoothing, and the
-clipped square root of their running mean to schedule the entropy coefficient.
-The paired baseline and AES runs keep the carrier's other settings identical.
+## 从评估记录复算 AUC
 
-**Reproduction status:** Toy and MuJoCo have executable SAC, PPO, SQL and
-flow-based carrier paths. SQL is a newly reconstructed SVGD implementation.
-Isaac experiments and historical numerical replication remain incomplete.
-Read [REPRODUCTION.md](REPRODUCTION.md) for the paper-to-code map and the
-precise remaining inputs. A smoke test is not evidence of the paper's scores.
-
-## Hopper-v4 PPO experiments
-
-[Hopper protocol, code and measured results](experiments/hopper/README.md)
-documents two checks of the entropy schedule. The standard PPO entry point
-accepts `--use-aes --log-aes-updates` to record the coefficient before and
-after clipping at every optimizer step. A separate runner evaluates a rolling
-window over 100 rollouts on five paired seeds. The [recorded runs](validation/hopper_window100)
-include the proxy traces, episode returns and recovery times for individual changes.
-These are new experiments. The original Table 3 runs are unavailable.
-
-## Install and verify
-
-Portable validated stack: Python 3.12; CPU or a compatible PyTorch GPU build.
-The original paper reports Python 3.9 / PyTorch 1.13 / CUDA 11.7; the portable
-stack is a reconstruction, not an archived original environment.
+在仓库根目录使用 Python 3.12 和 NumPy 运行以下命令。复算使用 CPU，读取 `runs/` 中 361 个批次的逐回合回报，并将计算结果写到独立目录。
 
 ```bash
-python -m venv .venv
+python -m pip install numpy==2.3.2
+python study.py --output .work/recalculated
+```
+
+[跨任务共用调度](results/共用参数留出种子等权AUC.csv) 在五个 MuJoCo 任务上为每种算法固定一套参数，使用两个留出种子评估。[五任务主表](results/五任务/AUC主表.csv) 和 [MultiGoal 主表](results/multigoal_60k/AUC主表.csv) 使用各自的选参数据。不同选参方式、验证范围与局限见 [实验结果](RESULTS.md)。
+
+## 如何查找一次实验
+
+- 在 [五任务主表增幅和参数](results/五任务/主表增幅和参数.csv) 中按算法及环境查找调度器。五种条件中的每一列使用相同的任务内配置。`drift_mean` 只计算突变、线性、周期和混合。
+- [逐任务结果](results/五任务/主表逐任务.csv) 给出实际使用的两类对照。[逐种子结果](results/五任务/主表漂移逐种子.csv) 可用于核对配对差值。[评估曲线](results/五任务/主表评估曲线.csv) 给出每个时间点的原始回报均值、累计 AUC 和熵系数。
+- [原始记录索引](results/五任务/主表原始记录索引.csv) 给出目录及从零开始的策略编号。用该编号查询 `runs/<批次名>/manifest.json` 的 `rows` 和 `curve.jsonl` 各行的 `returns`、`lengths`、`controller`。统计量名称见 `controller_columns`。训练期间的积分保存在 `summary.json`。
+- [独立种子](results/独立种子/主表增幅.csv)、[共用参数](results/独立种子/共用参数增幅.csv) 和 [加倍漂移频率](results/加倍漂移频率/主表增幅.csv) 均使用训练种子 42。[反馈消融和统一评估间隔复算](results/独立种子/两种频率AUC.csv) 的每个数值可以追溯至 [逐任务目录](results/独立种子/两种频率逐任务.csv)。
+- [联合筛选](results/事后联合筛选/分条件AUC.csv) 将种子 42 纳入选参。[六段独立验证](results/六段独立验证/AUC主表.csv) 使用新的训练种子与突变序列，比较联合筛选和跨任务共用两套参数。训练目录和具体标签见 [验证参数](results/六段独立验证/参数和训练目录.csv)。
+- [共用调度的留出验证](results/共用参数留出种子等权AUC.csv) 将种子 42 的五段、十段各计 25%，种子 17 的六段计 50%。[逐任务 AUC](results/留出验证/逐任务AUC.csv) 保留各自原始间隔和统一为每 10,000 步积分的结果。[任务敏感性](results/留出验证/积分间隔与任务敏感性.csv) 中的“排除任务”取“无”时包含全部五个任务。[评估曲线与来源](results/留出验证/评估曲线与来源.csv) 记录两个种子每个时间点的回报、熵系数、积分与策略编号。不同对照选中同一策略时复用同一条记录。
+- `results/五任务/` 覆盖 HalfCheetah、Walker2d、Hopper、Ant 和 Humanoid。`results/` 根目录的同名主表保留前三个任务的独立筛选，两套表格的参数选择可能不同。`results/multigoal_60k/` 单独统计 MultiGoal。
+
+## 在模型中使用 AES
+
+单独使用调度器需要 PyTorch、`driftlab/__init__.py`、[aes.py](driftlab/aes.py)、[control.py](driftlab/control.py) 和 [entropy_rules.json](results/entropy_rules.json)。每条独立训练轨迹初始化一次调度器，每次梯度更新传入当前训练批次的 TD 残差。
+
+```python
+from driftlab.aes import AES
+
+schedule = AES.from_results("full_shared", "sac", device="cuda")
+
+
+def entropy_weight(td_errors, log_alpha):
+    return schedule(td_errors, log_alpha).squeeze(0)
+```
+
+- `full_shared` 读取五个任务共用的配置。五任务主表中的各任务配置为 `full_halfcheetah_150k`、`full_walker2d_150k`、`full_hopper_transfer_150k`、`full_ant_150k` 和 `full_humanoid_150k`。MultiGoal 使用 `main_multigoal_60k`。第二个参数可以选用 `sac`、`ppo`、`sql` 或 `meow`。
+- 将上述五个任务名中的 `full_` 换为 `joint_` 读取事后联合筛选的配置。使用 `peak_` 读取选参集上十项比较均领先的最高漂移均值配置，`mean_` 读取各任务内漂移均值最高的配置。使用 `history_shared` 读取四种算法都采用历史误差比的共用配置。
+- `schedule.rule.mode == "auto"` 时需要传入 SAC 的当前对数温度。温度优化器的初始温度为 `schedule.rule.base`，参数记录中的 `temperature_lr` 和 `entropy_per_action` 分别给出有效温度学习率和每个动作维度的目标熵。自动温度由优化器更新，调度后的系数用于软价值目标和策略损失。完整更新顺序见 [sac.py](driftlab/sac.py)。
+- 当 `schedule.survival` 为真时调用 `schedule(td_errors, terminated=terminated)`。每个样本传入一个表示自然终止的布尔值，仅达到回合时间上限时传入 `False`。其余固定基础系数的调度直接调用 `schedule(td_errors)`。
+- 多个独立学习器通过 `learners` 指定数量。残差首个维度为学习器数量，其后为批次大小及可选的 Q 网络维度。输出向量中每个学习器对应一个系数。输入和调度器使用相同设备。用 `state_dict()` 保存统计量，恢复时按原配置构建调度器并调用 `load_state_dict()`。
+
+## 核验配置与权重
+
+在 Linux 或 WSL 中按下节步骤安装依赖并编译仿真模块后，可核对指定批次并打印完整训练命令。Windows 用户可在 PowerShell 中使用 `.\local.cmd` 代替 `python`，它会调用 WSL Ubuntu 下项目目录内的 `.venv/bin/python`。
+
+```bash
+python -m driftlab.reproduce runs/hc_sac_damped
+```
+
+仓库包含训练配置、原始评估回报、调度统计量和核验记录。最终权重单独保存在实验机器上。具备相应的 `runs/<批次名>/final.pt` 和 CUDA 设备后，可重放终点评估。完整权重检查需要全部正式批次的权重。
+
+```bash
+python -m driftlab.reproduce runs/hc_sac_damped --verify
+python study.py --require-weights --output .work/with_weights
+```
+
+`study.py` 从逐回合记录复算 AUC，检查交互预算、更新次数、配对、调度器数值、重复训练和文件摘要。`--selection-only` 限于选参批次，`--studies-only` 包括选参与验证批次。默认还统计早期探索批次。`--require-weights` 要求每个正式批次的 `final.pt` 均存在且摘要一致。
+
+`driftlab.reproduce` 默认打印训练命令并核对调度器参数。`--verify` 在真实环境中使用训练完成的策略重新评估最后一个时间点，逐回合比较长度、回报并检查调度状态。在原训练设备上复查可以避免浮点计算顺序变化。将 `--train-as` 和新批次名用于独立副本，可重建指定的完整训练批次。训练目录已存在时会终止。首次训练固定配置可在只有代码和 `results/locked/` 的新目录执行 `python confirm.py --train check_hc_sac`。
+
+## 在 Linux 或 WSL 建立训练环境
+
+安装兼容 CUDA 12.8 的驱动、Python 3.12 开发头文件及支持 C++17、OpenMP 的 g++。本机 RTX 5090 Laptop 使用 PyTorch 2.7.1 和 NumPy 2.3.5，西部服务器 RTX PRO 6000 Blackwell Server Edition 使用 PyTorch 2.8.0 和 NumPy 2.3.2。两者均使用 Gymnasium 0.29.1 与 MuJoCo 3.2.7。各批次的实际版本和训练源文件摘要见 `manifest.json` 的 `runtime`。
+
+```bash
+mkdir -p .work/scratch
+export TMPDIR="$PWD/.work/scratch"
+export TEMP="$TMPDIR" TMP="$TMPDIR"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -r cleanrl/requirements-aes.txt
-python scripts/check_release.py
-python -m unittest discover -s tests -v
+python -m pip install -r requirements-west.txt
+python build.py
+python -m pytest -q tests
 ```
 
-For CPU-only machines, install `torch==2.5.1` from the PyTorch CPU wheel index
-before the requirements. For GPUs needing a newer PyTorch/CUDA build, record
-that environment separately and rerun the checks; it is not the validated stack.
+本机环境对应 `requirements-local.txt`。较早服务器的环境见 `requirements.txt`。
 
-## Run a real training smoke test
+## 训练与选参
 
-From the repository root:
+1. [环境配置](reference/config.py) 和 [漂移轨迹](reference/drift.py) 沿用原项目的定义。MuJoCo 每条策略与环境交互 150,000 步，每 10,000 步评估 10 个回合，包含零步和终点。MultiGoal 每条策略交互 60,000 步，每 1,000 步评估 10 个回合。并行环境的交互总数计入预算。每个评估点固定当前物理参数或目标位置，使用确定性动作。
+2. [训练入口](driftlab/run.py) 和 [并行网络](driftlab/batch.py) 为每条策略分别保存网络参数、优化器状态、经验和调度统计量。[MuJoCo](driftlab/physics.cpp) 通过 [world.py](driftlab/world.py) 并行仿真。[MultiGoal](driftlab/toy.py) 在 GPU 上执行。算法实现见 [SAC](driftlab/sac.py)、[PPO](driftlab/ppo.py)、[SQL](driftlab/sql.py) 和 [MEow](driftlab/meow.py)。
+3. 每个时间点取 10 个回合的原始回报均值，再按实际交互步数进行梯形积分。每个任务内等权平均种子，之后等权平均任务。四种漂移权重相同。每个任务的稳态 SAC 是其 nAUC 分母，五任务 nAUC 分母为五个稳态 SAC 的均值。MultiGoal 的回报为负，直接报告原始 AUC 差值。
+4. [studies.json](studies.json) 中的 `runs`、`anchor`、`stationary`、`focused` 和 `joint` 分别指定完整漂移比较、稳态 SAC 所在批次、其他稳态批次、专项实验及相同配置跨漂移合并的批次。[compare.py](compare.py) 检查每种算法的网络与训练设置、评估预算、初始回报和漂移轨迹。
+5. [five.py](five.py) 排除漂移初始评估回报有差异及记录到反馈启用前存在差异的候选。每个算法依次最大化四种漂移中领先的种类数、四种漂移均值领先的任务数、稳态是否领先、十项比较的最小相对增幅和整体漂移均值。每项均与常规和调优对照中表现较好的一方比较。组合数由候选数量相乘得到，各组合复用已训练的策略。
+6. [confirm.py](confirm.py) 记录逐任务和跨任务参数、训练配置与来源。[frequency.py](frequency.py) 将漂移从五段改为十段，评估间隔缩短为 5,000 步。[paired.py](driftlab/paired.py) 补齐反馈消融中缺少的对照。只有尚未训练的配置进入新批次。汇总时逐个检查 `results/locked/` 中的签名。
+7. [budget.py](driftlab/budget.py) 根据次序统计量计算相同候选数量下的预期 AUC。[transfer.py](driftlab/transfer.py) 比较不同选参目标下的验证表现。[joint.py](driftlab/joint.py) 使用原选参数据和种子 42 的五段、十段数据，筛选三个场景中最小相对增幅最高的固定组合。[challenge.py](driftlab/challenge.py) 将训练种子和漂移序列种子均设为 17，分成六段，每段 25,000 步，四种漂移均每 5,000 步评估一次。每个任务和算法的所有方法在同一个批次完成验证。
+8. [validation.py](driftlab/validation.py) 从训练目录逐条读取共用调度、两种调优对照、常规对照与关闭反馈配置的评估回报。对五段、十段和六段分别积分后，核对按种子等权的结果，逐个排除任务检查敏感性。统一间隔时只使用所有场景都有的评估时间点。
 
-```bash
-python cleanrl/cleanrl/sac_continuous_action.py \
-  --env-id Pendulum-v1 --total-timesteps 40 --learning-starts 8 \
-  --batch-size 8 --buffer-size 128 --eval-frequency 20 \
-  --use-aes --no-cuda --description runs_smoke/sac
-```
+## 结果目录和参数记录
 
-`Pendulum-v1` tests the training interface only; it is not a paper task and has
-no injected physics drift. Substitute `Hopper-v4` and add
-`--use-nonstationary-env --drift-pattern abrupt` to exercise MuJoCo drift.
-For SQL use `sql_continuous_action.py`; for the flow carrier use
-`flow_continuous_action.py`. PPO uses `ppo_continuous_action.py` with
-`--num-steps 20 --num-minibatches 2 --update-epochs 2` instead of replay options.
+运行完整复算时保留 `results/locked/`、`results/verified/` 和 `results/initial/`。它们分别用于读取训练前保存的参数、检查原始记录及权重、核验并行批次之间的初始条件。仅复算其中一部分时建议指定单独的输出目录，如 `python study.py --selection-only --output .work/selection`。
 
-## Enumerate or execute the experiment matrix
+训练清单中的 `check_` 和 `common_` 对应种子 42 的五段验证，`freq_` 对应十段，`paired_` 对应匹配的关闭反馈对照。`peak_` 和 `dense_` 记录补充选参方式所需的五段和十段验证。`unseen_` 使用种子 17 的六段设置。重复使用的策略可以在多个比较中出现，训练配置摘要只计一次。
 
-The full paper grid has **2,400 runs**: 12 tasks × 4 carriers × 5 drift
-patterns × 2 variants × 5 seeds. Of these, 1,200 Toy/MuJoCo cells have runnable
-entry points. The manifest retains the 1,200 blocked Isaac cells explicitly.
+## 实验记录与压缩包
 
-```bash
-python scripts/paper_matrix.py --horizon 1000000 --manifest paper_matrix.json
-python scripts/paper_matrix.py --family mujoco --horizon 1000000 \
-  --output-dir runs_paper --manifest mujoco_matrix.json --execute
-python scripts/paper_matrix.py --family toy --horizon 1000000 \
-  --output-dir runs_paper --manifest toy_matrix.json --execute
-```
+`results/auc.csv` 与 `results/by_seed.csv` 覆盖保留的所有批次，内部对照取自各自清单。跨批次比较使用各研究目录中的结果表。`results/verified/` 保存权重核验记录，`results/initial/` 保存初始条件核验记录。
 
-Here `1000000` is an explicit reconstruction budget, not a recovered per-task
-paper setting. The launcher uses complete 1,000-step PPO rollouts with 10
-minibatches; it records this choice. Supply the original settings when available.
-Run output directories cannot be reused accidentally.
-
-## Recompute results
-
-Every portable carrier writes `run.json`, `evaluations.jsonl`, TensorBoard
-scalars, and a state-dict `final.pt`. Evaluation uses 10 deterministic episodes,
-raw undiscounted rewards, and the current drift setting, at steps 0, every
-10,000 interactions, and the training endpoint. PPO evaluates at the exact
-interaction grid inside rollouts, before a policy update if the two coincide.
-
-```bash
-python cleanrl/aestd_metrics.py --runs-dir runs_paper/mujoco \
-  --horizon 1000000 --output results/mujoco.csv
-```
-
-The script recomputes the integral AUC, paper nAUC, paired DropRatio, and
-abrupt-change recovery. It requires complete curves, five seeds and the full
-selected-family matrix. `--allow-partial-matrix --seeds 1` creates an explicitly
-partial development report. Censored recovery stays missing. Negative reference
-AUC is flagged because the paper ratios then lose their stated direction.
-No paper-table value is inserted into a measured result.
-
-## Layout and provenance
-
-- `configs/paper_protocol.json`: paper settings and unresolved inputs.
-- `cleanrl/cleanrl/`: portable carriers, scheduler, drift and run records.
-- `scripts/paper_matrix.py`: complete matrix enumeration and execution.
-- `cleanrl/aestd_metrics.py`: strict result reconstruction.
-- `toy/`: original flow experiment path; portable matrix uses its same environment.
-- `skrl/`: legacy Isaac integrations; non-steady runs now require actual physics setters.
-- `external_sql_aes_adapter.py`: retained external integration helper.
-- [VALIDATION.md](VALIDATION.md): commands actually run during this revision.
-
-Vendored upstream code retains its licenses. Historical upstream revisions are
-`Toni-SM/skrl@631613a`, `vwxyzjn/cleanrl@8cbca61`,
-`VincentStimper/normalizing-flows@848277e`, and
-`rail-berkeley/softlearning@13cf187`.
-
-```bibtex
-@misc{wang2026trackingdriftvariationawareentropy,
-  title={Tracking Drift: Variation-Aware Entropy Scheduling for Non-Stationary Reinforcement Learning},
-  author={Tongxi Wang and Zhuoyang Xia and Xinran Chen and Shan Liu},
-  year={2026}, eprint={2601.19624}, archivePrefix={arXiv}, primaryClass={cs.LG}
-}
-```
+运行 `python bundle.py` 生成 `AES_AUC.zip`，其中包含核心代码、环境配置、测试、训练清单、逐回合记录、结果表和 SHA-256 摘要。运行 `python bundle.py --verify` 可将压缩包逐文件与当前目录核对。

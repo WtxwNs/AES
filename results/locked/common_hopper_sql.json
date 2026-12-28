@@ -1,0 +1,67 @@
+{
+  "group": "hopper_transfer_150k",
+  "config": {
+    "name": "common_hopper_sql",
+    "algo": "sql",
+    "task": "Hopper-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0.85",
+      "sql_ease"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 8,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 128,
+    "width": 96,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0.85"
+  },
+  "methods": {
+    "常规对照": "sql/fixed_1",
+    "调优对照": "sql/fixed_0.85",
+    "AES": "sql/sql_ease"
+  },
+  "origins": {
+    "sql/fixed_1": "hopper_sql_transfer",
+    "sql/fixed_0.85": "hopper_sql_transfer",
+    "sql/sql_ease": "hopper_sql_shared"
+  },
+  "signatures": {
+    "sql/fixed_1": "d87be082d1daf7259750a7bb3ddf6a05772ebc35101b807f3cb1d695b9972322",
+    "sql/fixed_0.85": "0c5370891a3bc4863c60155be7edcd3bd8fbb3eabf36acbbec5ea1b6114ccd83",
+    "sql/sql_ease": "59d0ea9909ef8893dc098dbfd84682dfdb5dd2da832b09f85b9f3a9b69f792f9"
+  },
+  "runs": {
+    "sql/fixed_1": "check_hopper_sql",
+    "sql/fixed_0.85": "common_hopper_sql",
+    "sql/sql_ease": "common_hopper_sql"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "group": "humanoid_150k",
+  "config": {
+    "name": "unseen_humanoid_sql",
+    "algo": "sql",
+    "task": "Humanoid-v4",
+    "steps": 150000,
+    "seeds": [
+      17
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_1",
+      "fixed_0.85",
+      "sql_sqrt",
+      "sql_ease",
+      "sql_sqrt_time"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 8,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 128,
+    "width": 96,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 17,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_1",
+    "segments": 6
+  },
+  "methods": {
+    "常规对照": "sql/fixed_1",
+    "逐任务调优对照": "sql/fixed_0.85",
+    "共用调优对照": "sql/fixed_0.85",
+    "联合筛选AES": "sql/sql_sqrt",
+    "共用AES": "sql/sql_ease",
+    "联合筛选关闭反馈": "sql/sql_sqrt_time",
+    "共用关闭反馈": "sql/fixed_0.85"
+  },
+  "origins": {
+    "sql/fixed_1": "humanoid_sql_family",
+    "sql/fixed_0.85": "humanoid_sql_family",
+    "sql/sql_sqrt": "humanoid_sql_family",
+    "sql/sql_ease": "humanoid_sql_shared",
+    "sql/sql_sqrt_time": "humanoid_sql_decay"
+  },
+  "signatures": {
+    "sql/fixed_1": "1c06006295d14b7022584d4a0cab03ce13d4c0f492a4853cb92705c522603fba",
+    "sql/fixed_0.85": "973b666c015ce81b7444449b84df78a4a948820ea975fd4e7cd72ba0ebe5c5fb",
+    "sql/sql_sqrt": "ac919bf8a84bf1b18797bc5bc25e524f59f1d08b956cf67c6d788e5b7e5a1064",
+    "sql/sql_ease": "f5aaac2c47fd205977c479f9fe471219a841d823d2af797e960f3870ac76b5a6",
+    "sql/sql_sqrt_time": "31264c50749e7915794f2a34efa8ef4255b182334680a38a5e54354ba245b5de"
+  },
+  "unseen": true
+}

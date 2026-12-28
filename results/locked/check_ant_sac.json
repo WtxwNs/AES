@@ -1,0 +1,64 @@
+{
+  "group": "ant_150k",
+  "config": {
+    "name": "check_ant_sac",
+    "algo": "sac",
+    "task": "Ant-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "auto",
+      "fixed_0.05",
+      "support_6000_local"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 256,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "auto"
+  },
+  "methods": {
+    "常规对照": "sac/auto",
+    "调优对照": "sac/fixed_0.05",
+    "AES": "sac/support_6000_local",
+    "关闭反馈": "sac/fixed_0.05"
+  },
+  "origins": {
+    "sac/auto": "ant_sac_family",
+    "sac/fixed_0.05": "ant_sac_support",
+    "sac/support_6000_local": "ant_sac_adapt"
+  },
+  "signatures": {
+    "sac/auto": "6754a2cf57f0174e189820630897c5ff0047bbb5c34adc809d016504afa7cf8c",
+    "sac/fixed_0.05": "9282ede838b7808402ebad16614159be04b464f2d1fbbac651e4ee4447aa4a31",
+    "sac/support_6000_local": "4510f52ce33b869b45e849b3f1c678867f52d9fbf7b460e6376c5a8c4e611650"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "run": "ant_sql_heat_stationary",
+  "episodes": 240,
+  "lengths_equal": true,
+  "max_return_error": 0.0,
+  "updates": 18250,
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "sha256": {
+    "manifest.json": "2578296b7fc71d50057470ce57dd06dfb2c81b5ca2fc9d10b907ed4054979245",
+    "curve.jsonl": "04a88f00e9383c1b461010226b920a3565febbe95f15e97eb2626cb053d0c621",
+    "summary.json": "152dac957d3aa611766cf58bbaec5e3fcf7514430262d786cc014ce920a5875a",
+    "final.pt": "1a3ecb14ae99465a4888a3bcef0f4f91b8a0e897c67867f8992d3dce983bc17d"
+  }
+}

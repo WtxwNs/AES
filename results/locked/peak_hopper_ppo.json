@@ -1,0 +1,69 @@
+{
+  "group": "hopper_transfer_150k",
+  "config": {
+    "name": "peak_hopper_ppo",
+    "algo": "ppo",
+    "task": "Hopper-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "steady",
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "explore_late"
+    ],
+    "every": 10000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 10,
+    "warmup": 0,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 64,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "explore_late"
+  },
+  "signatures": {
+    "ppo/explore_late": "6b3947ba91afc99f12b67b2b45abdb4b585947910845fa7abe52624ebc7c809f"
+  },
+  "origins": {
+    "ppo/explore_late": "hopper_ppo_delay"
+  },
+  "selections": {
+    "保持全部领先的最高均值": {
+      "常规对照": "ppo/fixed_0",
+      "调优对照": "ppo/fixed_0",
+      "AES": "ppo/explore_after_5120_750"
+    },
+    "各任务四种漂移平均最高": {
+      "常规对照": "ppo/fixed_0",
+      "调优对照": "ppo/fixed_0",
+      "AES": "ppo/explore_late"
+    },
+    "历史误差比共用参数": {
+      "常规对照": "ppo/fixed_0",
+      "调优对照": "ppo/fixed_0.03",
+      "AES": "ppo/ppo_history"
+    }
+  }
+}

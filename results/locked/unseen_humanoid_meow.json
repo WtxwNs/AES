@@ -1,0 +1,77 @@
+{
+  "group": "humanoid_150k",
+  "config": {
+    "name": "unseen_humanoid_meow",
+    "algo": "meow",
+    "task": "Humanoid-v4",
+    "steps": 150000,
+    "seeds": [
+      17
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0.2",
+      "fixed_0.3",
+      "survival_only",
+      "broad",
+      "fixed_0.175",
+      "broad_time"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 128,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0005,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 17,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0.2",
+    "segments": 6
+  },
+  "methods": {
+    "常规对照": "meow/fixed_0.2",
+    "逐任务调优对照": "meow/fixed_0.3",
+    "共用调优对照": "meow/fixed_0.3",
+    "联合筛选AES": "meow/survival_only",
+    "共用AES": "meow/broad",
+    "联合筛选关闭反馈": "meow/fixed_0.175",
+    "共用关闭反馈": "meow/broad_time"
+  },
+  "origins": {
+    "meow/fixed_0.2": "humanoid_meow_base",
+    "meow/fixed_0.3": "humanoid_meow_local",
+    "meow/survival_only": "humanoid_meow_response",
+    "meow/broad": "humanoid_meow_heat",
+    "meow/fixed_0.175": "humanoid_meow_response",
+    "meow/broad_time": "ant_meow_decay"
+  },
+  "signatures": {
+    "meow/fixed_0.2": "3634c8b47ffb10f55505c633181c25b624538b39b45a13e27a97a7e79e6c16a0",
+    "meow/fixed_0.3": "ff227957670c163188992a02a2e30bc6c420f2b0127f5fdf6c9fd5e4122d0856",
+    "meow/survival_only": "09b83edeefdd4c518093544bcc958a2b0147bca95952e9896da9778139704f7e",
+    "meow/broad": "2818b4f5dd628a491c74a99d48c42076c437ad90a3151da9b292b6a283f7a7c4",
+    "meow/fixed_0.175": "b88535c22078a9c38bf0869b33bf2153d1060f153d156c9d5c083a0b3d4c5e00",
+    "meow/broad_time": "90623ac7f007cb5f9fbe82904203a8011f01f6a8fbfc3bafd249ee8679f021b7"
+  },
+  "unseen": true
+}

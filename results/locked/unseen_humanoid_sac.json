@@ -1,0 +1,71 @@
+{
+  "group": "humanoid_150k",
+  "config": {
+    "name": "unseen_humanoid_sac",
+    "algo": "sac",
+    "task": "Humanoid-v4",
+    "steps": 150000,
+    "seeds": [
+      17
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "auto",
+      "constant_shift",
+      "td_history_heat",
+      "auto_peak"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 256,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 17,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "auto",
+    "segments": 6
+  },
+  "methods": {
+    "常规对照": "sac/auto",
+    "逐任务调优对照": "sac/constant_shift",
+    "共用调优对照": "sac/constant_shift",
+    "联合筛选AES": "sac/td_history_heat",
+    "共用AES": "sac/td_history_heat",
+    "联合筛选关闭反馈": "sac/auto_peak",
+    "共用关闭反馈": "sac/auto_peak"
+  },
+  "origins": {
+    "sac/auto": "humanoid_sac_primary",
+    "sac/constant_shift": "humanoid_sac_secondary",
+    "sac/td_history_heat": "humanoid_sac_primary",
+    "sac/auto_peak": "humanoid_sac_primary"
+  },
+  "signatures": {
+    "sac/auto": "21938c2d2d0d6b2c6ed52f1c86474f62f97c9bb1662830375c835252e72cdf8d",
+    "sac/constant_shift": "658923735f81d8f2649e475d366563c6769f7b480186cb9992c86c80bb37b301",
+    "sac/td_history_heat": "1daeb2669493a2533dfc9886663cf26ac823b6f126c935f98892e048054b7fb8",
+    "sac/auto_peak": "182ea5f451bf43019d928aff62bd9bb2f612fbf602a7c78959a6d747f05db4b0"
+  },
+  "unseen": true
+}

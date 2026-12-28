@@ -1,0 +1,81 @@
+{
+  "group": "walker2d_150k",
+  "config": {
+    "name": "freq_walker_sql",
+    "algo": "sql",
+    "task": "Walker2d-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_1",
+      "fixed_0.5",
+      "sql_sqrt",
+      "sql_sqrt_time",
+      "fixed_0.85",
+      "sql_ease"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 8,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 128,
+    "width": 96,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_1",
+    "segments": 10
+  },
+  "profiles": {
+    "逐任务选参": {
+      "常规对照": "sql/fixed_1",
+      "调优对照": "sql/fixed_0.5",
+      "AES": "sql/sql_sqrt",
+      "关闭反馈": "sql/sql_sqrt_time"
+    },
+    "跨任务共用参数": {
+      "常规对照": "sql/fixed_1",
+      "调优对照": "sql/fixed_0.85",
+      "AES": "sql/sql_ease",
+      "关闭反馈": "sql/fixed_0.85"
+    }
+  },
+  "origins": {
+    "sql/fixed_1": "walker_sql_transfer",
+    "sql/fixed_0.5": "walker_sql_transfer",
+    "sql/sql_sqrt": "walker_sql_shared",
+    "sql/sql_sqrt_time": "walker_sql_shared",
+    "sql/fixed_0.85": "walker_sql_transfer",
+    "sql/sql_ease": "walker_sql_shared"
+  },
+  "signatures": {
+    "sql/fixed_1": "ca5abcb66a5c5598b8ea7727eff63df508f328e59f97eaf6a9369da2e3ab5d2e",
+    "sql/fixed_0.5": "ec2430a62848d116553aa1717ac3f34f8293d5bd4bce94d96be5dd7d2ee18abb",
+    "sql/sql_sqrt": "5c3aed42f35f2a451ae8eda577f1f66dc6ca184a47e85f02ae35db374cdd849e",
+    "sql/sql_sqrt_time": "be0b85daf2e28e3d69aa9facd9b71230a1ed0f9106f69e26f9a209248ca312ce",
+    "sql/fixed_0.85": "4ceadeef420c7655f61bb537e32e07df89d7489759de63790c360bee5aea0d92",
+    "sql/sql_ease": "87af5dafb8ad596e17ddc313aa7a8d467fcb7ce9070aa0826bb0a74a5de74442"
+  }
+}

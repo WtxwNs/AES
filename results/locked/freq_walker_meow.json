@@ -1,0 +1,78 @@
+{
+  "group": "walker2d_150k",
+  "config": {
+    "name": "freq_walker_meow",
+    "algo": "meow",
+    "task": "Walker2d-v4",
+    "steps": 150000,
+    "seeds": [
+      42
+    ],
+    "patterns": [
+      "abrupt",
+      "linear",
+      "periodic",
+      "mixed"
+    ],
+    "labels": [
+      "fixed_0.2",
+      "fixed_0.3",
+      "stride_local",
+      "broad",
+      "broad_time"
+    ],
+    "every": 5000,
+    "episodes": 10,
+    "workers": 4,
+    "copies": 4,
+    "warmup": 4000,
+    "capacity": 200000,
+    "batch": 256,
+    "width": 128,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0005,
+    "alpha_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "drift_seed": 0,
+    "eager": false,
+    "particles": 16,
+    "kernel": 8,
+    "rollout": 100,
+    "epochs": 8,
+    "minibatches": 8,
+    "ppo_log_std": -0.5,
+    "reward_scale": 1.0,
+    "obs_scale": 1.0,
+    "control": "fixed_0.2",
+    "segments": 10
+  },
+  "profiles": {
+    "逐任务选参": {
+      "常规对照": "meow/fixed_0.2",
+      "调优对照": "meow/fixed_0.3",
+      "AES": "meow/stride_local",
+      "关闭反馈": "meow/fixed_0.3"
+    },
+    "跨任务共用参数": {
+      "常规对照": "meow/fixed_0.2",
+      "调优对照": "meow/fixed_0.3",
+      "AES": "meow/broad",
+      "关闭反馈": "meow/broad_time"
+    }
+  },
+  "origins": {
+    "meow/fixed_0.2": "walker_meow_transfer",
+    "meow/fixed_0.3": "walker_meow_transfer",
+    "meow/stride_local": "walker_meow_scale",
+    "meow/broad": "walker_meow_transfer",
+    "meow/broad_time": "ant_meow_decay"
+  },
+  "signatures": {
+    "meow/fixed_0.2": "045b11a2bc6bdede7cc5400c1ffa856ab2365762f6321d7be2a80513de79c8d4",
+    "meow/fixed_0.3": "6ff02f38812274cc34105990d9d36008020ffa0d357584dbaafb917e699f819f",
+    "meow/stride_local": "50b20cce412a758b0b227670702c489ec08bd65799fb0053faf4595ea3789520",
+    "meow/broad": "0bf3b46a40faab2a55864923e1194e1a707e04f925259c8bfcb78f63bfd410d3",
+    "meow/broad_time": "2e55371549d76142d4279199f9caf9fe9f04a9d4a5a66b37c38f1a3695f6ef45"
+  }
+}
