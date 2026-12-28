@@ -52,9 +52,11 @@ Each algorithm uses one schedule across **five MuJoCo tasks**. We integrate eval
   </tbody>
 </table>
 
-[Full precision](results/共用参数留出种子等权AUC.csv) · [Per task](results/留出验证/逐任务AUC.csv) · [Evaluation traces](results/留出验证/评估曲线与来源.csv) · [All comparisons](results/漂移平均AUC总表.csv)
+[Full precision](results/共用参数留出种子等权AUC.csv) · [Per task](results/留出验证/逐任务AUC.csv) · [Evaluation traces](results/留出验证/评估曲线与来源.csv)
 
-These results come from new experiments with **two held-out seeds**. SQL is close to a tie and trails the tuned baseline by 0.20% in the [six-segment evaluation](results/六段独立验证/AUC主表.csv).
+The table averages **two held-out seeds**. SQL is close to a tie and trails the tuned baseline by 0.20% in the [six-segment evaluation](results/六段独立验证/AUC主表.csv).
+
+> **Which results can I cite?** You can use either the [published results](https://proceedings.mlr.press/v306/wang26jc.html) or [the results from this reproduction](results/漂移平均AUC总表.csv) for comparisons. Please identify the source. The original data and tuning records were lost, so the experiments reported here use different settings, environments and computing resources.
 
 <details>
 <summary><strong>How the comparison works</strong></summary>

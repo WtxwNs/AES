@@ -52,9 +52,11 @@ python -m driftlab.validation
   </tbody>
 </table>
 
-[完整数值](results/共用参数留出种子等权AUC.csv) · [逐任务结果](results/留出验证/逐任务AUC.csv) · [评估曲线](results/留出验证/评估曲线与来源.csv) · [全部比较](results/漂移平均AUC总表.csv)
+[完整数值](results/共用参数留出种子等权AUC.csv) · [逐任务结果](results/留出验证/逐任务AUC.csv) · [评估曲线](results/留出验证/评估曲线与来源.csv)
 
-这组新实验使用了**两个未参与选参的训练种子**。SQL 的平均表现与调优基线接近，在[六段验证](results/六段独立验证/AUC主表.csv)中低于调优基线 0.20%。
+表中数值是**两个未参与选参的训练种子**上的平均结果。SQL 的平均表现与调优基线接近，在[六段验证](results/六段独立验证/AUC主表.csv)中低于调优基线 0.20%。
+
+> **可以引用哪组结果？** 引用或比较时，可以使用[论文中的结果](https://proceedings.mlr.press/v306/wang26jc.html)或[本仓库的复现结果](results/漂移平均AUC总表.csv)，请注明来源。原始数据和调参记录已经遗失，因此本次复现实验的设置、环境和计算资源与论文记载的有所不同。
 
 <details>
 <summary><strong>各项任务、漂移类型和训练种子如何加权？</strong></summary>
