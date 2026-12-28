@@ -38,9 +38,10 @@ class World:
                 starts[seed] = env.state_vector()
         self.initial = np.ascontiguousarray([starts[s] for s in seed_ids])
         self.width = self.obs if evaluation else 2 * self.obs + 3
-        self.out = torch.zeros((self.m, copies, self.width), pin_memory=True)
+        pin_memory = torch.cuda.is_available()
+        self.out = torch.zeros((self.m, copies, self.width), pin_memory=pin_memory)
         self.buffer = self.out.numpy()
-        self.actions = torch.empty((self.m, copies, self.act), pin_memory=True)
+        self.actions = torch.empty((self.m, copies, self.act), pin_memory=pin_memory)
         self.controls = self.actions.numpy()
 
     def factors(self, step):
