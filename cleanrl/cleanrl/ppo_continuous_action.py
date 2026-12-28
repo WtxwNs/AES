@@ -1,4 +1,6 @@
 # docs and experiment results can be found at https://docs.cleanrl.dev/rl-algorithms/ppo/#ppo_continuous_actionpy
+import csv
+import math
 import os
 import random
 import time
@@ -86,6 +88,8 @@ class Args:
     """output directory for TensorBoard logs and saved models"""
     use_aes: bool = False
     """use Adaptive Entropy Scheduling instead of fixed entropy coefficient"""
+    log_aes_updates: bool = False
+    """write aes_updates.csv at gradient-update resolution when AES is enabled"""
     aes_q: float = 0.9
     aes_beta: float = 0.95
     aes_kappa: float = 1.0
@@ -200,6 +204,8 @@ def evaluate(envs, agent, device, observation_rms):
 
 if __name__ == "__main__":
     args = tyro.cli(Args)
+    if args.log_aes_updates and not args.use_aes:
+        raise ValueError("--log-aes-updates requires --use-aes")
     args.batch_size = int(args.num_envs * args.num_steps)
     if args.num_minibatches < 1 or args.batch_size % args.num_minibatches:
         raise ValueError("num_envs * num_steps must be divisible by num_minibatches")
@@ -254,6 +260,10 @@ if __name__ == "__main__":
     if args.use_aes:
         aes = AESScheduler(AESConfig(args.aes_q, args.aes_beta, args.aes_kappa, args.aes_lambda_min, args.aes_lambda_max))
         ent_coef = aes.value
+    if args.log_aes_updates:
+        trace_file = open(os.path.join(run_dir, "aes_updates.csv"), "x", newline="")
+        trace = csv.writer(trace_file, lineterminator="\n")
+        trace.writerow(["env_step", "update", "ema", "prefix_mean", "unclipped", "lambda"])
 
     # ALGO Logic: Storage setup
     obs = torch.zeros((args.num_steps, args.num_envs) + envs.single_observation_space.shape).to(device)
@@ -378,6 +388,10 @@ if __name__ == "__main__":
                 newvalue = newvalue.view(-1)
                 if aes is not None:
                     ent_coef = aes.update(b_td_targets[mb_inds] - newvalue.detach())
+                    if args.log_aes_updates:
+                        mean_proxy = aes.accumulated / aes.step
+                        trace.writerow([global_step, aes.step, aes.ema, mean_proxy,
+                                        aes.config.kappa * math.sqrt(mean_proxy), ent_coef])
                 if args.clip_vloss:
                     v_loss_unclipped = (newvalue - b_returns[mb_inds]) ** 2
                     v_clipped = b_values[mb_inds] + torch.clamp(
@@ -412,6 +426,8 @@ if __name__ == "__main__":
         writer.add_scalar("losses/policy_loss", pg_loss.item(), global_step)
         writer.add_scalar("losses/entropy", entropy_loss.item(), global_step)
         writer.add_scalar("losses/ent_coef", ent_coef, global_step)
+        if args.log_aes_updates:
+            trace_file.flush()
         if aes is not None:
             for key, value in aes.scalars().items():
                 writer.add_scalar(key, value, global_step)
@@ -456,7 +472,8 @@ if __name__ == "__main__":
                         aes=None if aes is None else aes.state_dict(), step=global_step,
                         observation_mean=envs.envs[0].get_wrapper_attr("obs_rms").mean,
                         observation_var=envs.envs[0].get_wrapper_attr("obs_rms").var)
-    test_envs.close()
+    if args.log_aes_updates:
+        trace_file.close()
     envs.close()
     test_envs.close()
     writer.close()

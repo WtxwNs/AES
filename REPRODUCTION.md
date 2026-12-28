@@ -23,6 +23,17 @@ runs reproduce the published table values.
 | Eq. (35), recovery | First observed return at/above the last pre-change observation; sum of delays / T |
 | Reconstructable results | Raw evaluation JSONL, arguments, versions, weights, scheduler state and CSV summaries |
 
+## Hopper-v4 reconstruction
+
+The [Hopper experiments](experiments/hopper/README.md) document an additional
+PPO schedule that takes a quantile once per rollout, smooths it over the last
+100 rollouts and uses κ = 0.1. The default PPO implementation above still
+uses Appendix C's per-update EMA, cumulative average and κ = 1. The new
+runner reports both single-evaluation and smoothed recovery thresholds,
+including a time-capped statistic for events with no observed crossing.
+The [event records](validation/hopper_window100/events.csv) identify each
+such event. The original runs and their treatment of censoring are unknown.
+
 ## Choices the paper does not uniquely determine
 
 - Original per-task horizons, all carrier hyperparameters, drift RNG seed,

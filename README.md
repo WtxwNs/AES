@@ -13,6 +13,16 @@ Isaac experiments and historical numerical replication remain incomplete.
 Read [REPRODUCTION.md](REPRODUCTION.md) for the paper-to-code map and the
 precise remaining inputs. A smoke test is not evidence of the paper's scores.
 
+## Hopper-v4 PPO experiments
+
+[Hopper protocol, code and measured results](experiments/hopper/README.md)
+documents two checks of the entropy schedule. The standard PPO entry point
+accepts `--use-aes --log-aes-updates` to record the coefficient before and
+after clipping at every optimizer step. A separate runner evaluates a rolling
+window over 100 rollouts on five paired seeds. The [recorded runs](validation/hopper_window100)
+include the proxy traces, episode returns and recovery times for individual changes.
+These are new experiments. The original Table 3 runs are unavailable.
+
 ## Install and verify
 
 Portable validated stack: Python 3.12; CPU or a compatible PyTorch GPU build.
