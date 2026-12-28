@@ -67,9 +67,7 @@ def compare(scores):
             "相对逐任务调优对照提高百分比": delta_pct(scores[2], scores[4])}
 
 
-def publish_heldout(root):
-    out = root/"留出验证"
-    out.mkdir(exist_ok=True)
+def heldout_tables(root):
     cases = read(root/"独立种子"/"两种频率逐任务.csv")
     earlier = {(r["任务"], r["算法"], r["选参方式"], int(r["分段数"])): r for r in cases
                if r["环境"] == "drift_mean" and (r["分段数"] == "5" or r["评估间隔"] == "5000")}
@@ -77,7 +75,7 @@ def publish_heldout(root):
     final = {(r["任务"], r["算法"]): r for r in read(root/"六段独立验证"/"逐任务AUC.csv")
              if r["环境"] == "drift_mean"}
     baseline = {(r["算法"], r["环境"]): r for r in read(root/"共用参数留出种子等权AUC.csv")}
-    check(len(earlier) == 80 and len(plan) == len(final) == len(baseline) == 20, out)
+    check(len(earlier) == 80 and len(plan) == len(final) == len(baseline) == 20, root)
     tasks = sorted({r[0] for r in plan})
     traces, individual, summary = [], [], []
     for algo in BASELINES:
@@ -115,6 +113,26 @@ def publish_heldout(root):
                                     **scores, "超过共用调优对照的任务数": int((v[:, 2]>v[:, 1]).sum()),
                                     "任务数": len(v)})
     curves.cache_clear()
+    return traces, individual, summary
+
+
+def publish_heldout(root):
+    traces, individual, summary = heldout_tables(root)
+    out = root/"留出验证"
+    out.mkdir(exist_ok=True)
     save_csv(out/"评估曲线与来源.csv", traces)
     save_csv(out/"逐任务AUC.csv", individual)
     save_csv(out/"积分间隔与任务敏感性.csv", summary)
+
+
+if __name__ == "__main__":
+    # 只显示原始间隔下五个任务的漂移均值，保留仓库中的结果文件。
+    _, _, summary = heldout_tables(Path("results"))
+    for row in summary:
+        if (row["积分方式"], row["排除任务"], row["环境"]) != (SETTINGS[0], "无", "drift_mean"):
+            continue
+        name = "MEow" if row["算法"] == "meow" else row["算法"].upper()
+        aes = row["AES平均AUC"]/1e6
+        tuned = row["调优对照平均AUC"]/1e6
+        gain = row["相对调优对照提高百分比"]
+        print(f"{name} {gain:+.2f}%  (AES {aes:.2f}M vs tuned {tuned:.2f}M)")

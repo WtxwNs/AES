@@ -8,7 +8,8 @@ from audit import check, load
 
 
 def artifacts():
-    for name in ("README.md", "README.zh-CN.md", "RESULTS.md", "LICENSE", "requirements.txt", "requirements-local.txt",
+    for name in ("README.md", "README.zh-CN.md", "GUIDE.md", "GUIDE.zh-CN.md", "RESULTS.md", "LICENSE",
+                 "requirements.txt", "requirements-local.txt",
                  "build.py", "audit.py", "compare.py", "study.py", "suite.py", "five.py", "studies.json", "bundle.py",
                  "confirm.py", "frequency.py", "requirements-west.txt", "local.cmd", ".gitignore"):
         yield Path(name)
