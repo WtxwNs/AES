@@ -1,70 +1,103 @@
 # Tracking Drift · Adaptive Entropy Scheduling (AES)
 
-[结果说明](RESULTS.md) · [两个留出种子的共用参数 AUC](results/共用参数留出种子等权AUC.csv) · [漂移平均 AUC 总表](results/漂移平均AUC总表.csv) · [五个 MuJoCo 任务](results/五任务/AUC主表.csv) · [MultiGoal](results/multigoal_60k/AUC主表.csv)
+**English** · [简体中文](README.zh-CN.md)
 
-## 从评估记录复算 AUC
+Adaptive Entropy Scheduling (AES) adjusts the entropy coefficient during reinforcement learning to control how much the policy explores. At each gradient update, the shared schedules track the 90th percentile of absolute temporal-difference (TD) errors in the training batch. The scheduler uses training signals only. It has no access to evaluation returns or drift labels.
 
-在仓库根目录使用 Python 3.12 和 NumPy 运行以下命令。复算使用 CPU，读取 `runs/` 中 361 个批次的逐回合回报，并将计算结果写到独立目录。
+This repository contains a new set of *Tracking Drift* experiments with [SAC](driftlab/sac.py), [PPO](driftlab/ppo.py), [SQL](driftlab/sql.py) and [MEow](driftlab/meow.py) on five MuJoCo-v4 tasks and MultiGoal. These experiments did not cover Isaac Gym.
+
+[Detailed results in Chinese](RESULTS.md) · [Held-out AUC](results/共用参数留出种子等权AUC.csv) · [All drift averages](results/漂移平均AUC总表.csv) · [Five MuJoCo tasks](results/五任务/AUC主表.csv) · [MultiGoal](results/multigoal_60k/AUC主表.csv)
+
+## Recompute AUC on a CPU
+
+Run these commands from the repository root with Python 3.12. NumPy is the only dependency for this step. The script reads episode returns from 361 batches in `runs/` and writes the recomputed tables to a separate directory.
 
 ```bash
 python -m pip install numpy==2.3.2
 python study.py --output .work/recalculated
 ```
 
-[跨任务共用调度](results/共用参数留出种子等权AUC.csv) 在五个 MuJoCo 任务上为每种算法固定一套参数，使用两个留出种子评估。[五任务主表](results/五任务/AUC主表.csv) 和 [MultiGoal 主表](results/multigoal_60k/AUC主表.csv) 使用各自的选参数据。不同选参方式、验证范围与局限见 [实验结果](RESULTS.md)。
+Open `.work/recalculated/共用参数留出种子等权AUC.csv` and find the four rows where `环境` (condition) is `drift_mean`. AUC is the area under the evaluation return curve plotted against environment steps. Higher is better. The drift mean weights abrupt, linear, periodic and mixed drift equally. The steady condition is reported separately.
 
-## 如何查找一次实验
+## Results on two held-out seeds
 
-- 在 [五任务主表增幅和参数](results/五任务/主表增幅和参数.csv) 中按算法及环境查找调度器。五种条件中的每一列使用相同的任务内配置。`drift_mean` 只计算突变、线性、周期和混合。
-- [逐任务结果](results/五任务/主表逐任务.csv) 给出实际使用的两类对照。[逐种子结果](results/五任务/主表漂移逐种子.csv) 可用于核对配对差值。[评估曲线](results/五任务/主表评估曲线.csv) 给出每个时间点的原始回报均值、累计 AUC 和熵系数。
-- [原始记录索引](results/五任务/主表原始记录索引.csv) 给出目录及从零开始的策略编号。用该编号查询 `runs/<批次名>/manifest.json` 的 `rows` 和 `curve.jsonl` 各行的 `returns`、`lengths`、`controller`。统计量名称见 `controller_columns`。训练期间的积分保存在 `summary.json`。
-- [独立种子](results/独立种子/主表增幅.csv)、[共用参数](results/独立种子/共用参数增幅.csv) 和 [加倍漂移频率](results/加倍漂移频率/主表增幅.csv) 均使用训练种子 42。[反馈消融和统一评估间隔复算](results/独立种子/两种频率AUC.csv) 的每个数值可以追溯至 [逐任务目录](results/独立种子/两种频率逐任务.csv)。
-- [联合筛选](results/事后联合筛选/分条件AUC.csv) 将种子 42 纳入选参。[六段独立验证](results/六段独立验证/AUC主表.csv) 使用新的训练种子与突变序列，比较联合筛选和跨任务共用两套参数。训练目录和具体标签见 [验证参数](results/六段独立验证/参数和训练目录.csv)。
-- [共用调度的留出验证](results/共用参数留出种子等权AUC.csv) 将种子 42 的五段、十段各计 25%，种子 17 的六段计 50%。[逐任务 AUC](results/留出验证/逐任务AUC.csv) 保留各自原始间隔和统一为每 10,000 步积分的结果。[任务敏感性](results/留出验证/积分间隔与任务敏感性.csv) 中的“排除任务”取“无”时包含全部五个任务。[评估曲线与来源](results/留出验证/评估曲线与来源.csv) 记录两个种子每个时间点的回报、熵系数、积分与策略编号。不同对照选中同一策略时复用同一条记录。
-- `results/五任务/` 覆盖 HalfCheetah、Walker2d、Hopper、Ant 和 Humanoid。`results/` 根目录的同名主表保留前三个任务的独立筛选，两套表格的参数选择可能不同。`results/multigoal_60k/` 单独统计 MultiGoal。
+Each algorithm uses one `full_shared` configuration across HalfCheetah, Walker2d, Hopper, Ant and Humanoid. Both the AES schedule and the tuned baseline were selected without using training seeds 42 or 17. The values below are mean AUC across the five tasks, in millions. Each gain is relative to the tuned baseline shared across tasks.
 
-## 在模型中使用 AES
+- **SAC** reached 94.19 with AES and 88.79 with the tuned baseline, a **6.07%** gain.
+- **PPO** reached 96.85 with AES and 89.41 with the tuned baseline, an **8.31%** gain.
+- **SQL** reached 71.79 with AES and 71.70 with the tuned baseline, a **0.12%** gain.
+- **MEow** reached 54.15 with AES and 41.71 with the tuned baseline, a **29.84%** gain.
 
-单独使用调度器需要 PyTorch、`driftlab/__init__.py`、[aes.py](driftlab/aes.py)、[control.py](driftlab/control.py) 和 [entropy_rules.json](results/entropy_rules.json)。每条独立训练轨迹初始化一次调度器，每次梯度更新传入当前训练批次的 TD 残差。
+Each seed contributes half the total weight. The five- and ten-segment runs with seed 42 each contribute 25%, and the six-segment run with seed 17 contributes 50%. The margin for SQL is small. It fell 0.20% below the shared tuned baseline in the [six-segment evaluation](results/六段独立验证/AUC主表.csv). The two seeds used different drift settings, so these results do not establish statistical significance.
+
+The [five-task table](results/五任务/AUC主表.csv) and [MultiGoal table](results/multigoal_60k/AUC主表.csv) report scores on the data used for configuration selection. See [the results report](RESULTS.md) for the selection criteria, evaluation settings and limitations.
+
+## Trace a score to its episode returns
+
+For a concrete example, find the HalfCheetah SAC entry for `sac/damped_35`, abrupt drift and seed 1 in the [record index](results/五任务/主表原始记录索引.csv). The directory column (`目录`) points to [runs/hc_sac_damped](runs/hc_sac_damped). The zero-based policy index (`策略编号从零开始`) is **2**.
+
+1. Check the seed, drift pattern and schedule in `rows[2]` of [manifest.json](runs/hc_sac_damped/manifest.json).
+2. Each line of [curve.jsonl](runs/hc_sac_damped/curve.jsonl) represents one evaluation point. The ten episode returns and lengths are in `returns[2]` and `lengths[2]`. Read `controller[2]` using the manifest's `controller_columns`.
+3. Compare the integrated return with `auc[2]` in [summary.json](runs/hc_sac_damped/summary.json).
+
+## Find the right comparison
+
+- **Configuration selection.** The [five-task configurations](results/五任务/主表增幅和参数.csv) list the schedules by algorithm and condition. Within each task, one configuration covers all five conditions. The [per-task table](results/五任务/主表逐任务.csv) identifies the default (`常规对照`) and tuned (`调优对照`) baselines. Use the [per-seed table](results/五任务/主表漂移逐种子.csv) to compare paired runs and the [learning curves](results/五任务/主表评估曲线.csv) to inspect mean return, cumulative AUC and the entropy coefficient.
+- **Training seed 42.** Compare [task-specific configurations](results/独立种子/主表增幅.csv), [shared configurations](results/独立种子/共用参数增幅.csv) and [twice the drift frequency](results/加倍漂移频率/主表增幅.csv). The [feedback ablation and evaluation interval analysis](results/独立种子/两种频率AUC.csv) links back to [individual tasks and runs](results/独立种子/两种频率逐任务.csv).
+- **Training seed 17.** [Post hoc joint selection](results/事后联合筛选/分条件AUC.csv) used seed 42. The [six-segment evaluation](results/六段独立验证/AUC主表.csv) compares those configurations with the shared schedules using a new training seed and a new sequence of abrupt changes. The [evaluation manifest](results/六段独立验证/参数和训练目录.csv) maps each method to a run directory.
+- **Both held-out seeds.** [Per-task AUC](results/留出验证/逐任务AUC.csv) includes the original evaluation intervals and a common 10,000-step interval. In the [task sensitivity analysis](results/留出验证/积分间隔与任务敏感性.csv), `排除任务` (excluded task) equal to `无` means all five tasks are included. The [evaluation traces](results/留出验证/评估曲线与来源.csv) list returns, entropy coefficients, cumulative AUC and policy indices. Methods that selected the same policy share its record.
+
+The tables under `results/五任务/` cover all five MuJoCo tasks. Similarly named tables directly under `results/` cover HalfCheetah, Walker2d and Hopper, with configurations selected separately. MultiGoal has its own tables under `results/multigoal_60k/`.
+
+## Use AES in a training loop
+
+The standalone scheduler needs PyTorch, `driftlab/__init__.py`, [aes.py](driftlab/aes.py), [control.py](driftlab/control.py) and [entropy_rules.json](results/entropy_rules.json). Create one scheduler per independent training run. Call it once per gradient update with the current batch of TD residuals.
 
 ```python
 from driftlab.aes import AES
 
-schedule = AES.from_results("full_shared", "sac", device="cuda")
+schedule = AES.from_results("full_shared", "sac", device="cpu")
 
 
 def entropy_weight(td_errors, log_alpha):
     return schedule(td_errors, log_alpha).squeeze(0)
 ```
 
-- `full_shared` 读取五个任务共用的配置。五任务主表中的各任务配置为 `full_halfcheetah_150k`、`full_walker2d_150k`、`full_hopper_transfer_150k`、`full_ant_150k` 和 `full_humanoid_150k`。MultiGoal 使用 `main_multigoal_60k`。第二个参数可以选用 `sac`、`ppo`、`sql` 或 `meow`。
-- 将上述五个任务名中的 `full_` 换为 `joint_` 读取事后联合筛选的配置。使用 `peak_` 读取选参集上十项比较均领先的最高漂移均值配置，`mean_` 读取各任务内漂移均值最高的配置。使用 `history_shared` 读取四种算法都采用历史误差比的共用配置。
-- `schedule.rule.mode == "auto"` 时需要传入 SAC 的当前对数温度。温度优化器的初始温度为 `schedule.rule.base`，参数记录中的 `temperature_lr` 和 `entropy_per_action` 分别给出有效温度学习率和每个动作维度的目标熵。自动温度由优化器更新，调度后的系数用于软价值目标和策略损失。完整更新顺序见 [sac.py](driftlab/sac.py)。
-- 当 `schedule.survival` 为真时调用 `schedule(td_errors, terminated=terminated)`。每个样本传入一个表示自然终止的布尔值，仅达到回合时间上限时传入 `False`。其余固定基础系数的调度直接调用 `schedule(td_errors)`。
-- 多个独立学习器通过 `learners` 指定数量。残差首个维度为学习器数量，其后为批次大小及可选的 Q 网络维度。输出向量中每个学习器对应一个系数。输入和调度器使用相同设备。用 `state_dict()` 保存统计量，恢复时按原配置构建调度器并调用 `load_state_dict()`。
+- Set `device` to the device of your input tensors, such as `"cuda"` for GPU training. The algorithm argument accepts `sac`, `ppo`, `sql` and `meow`.
+- `full_shared` loads the shared schedules. The per-task selections in the five-task table are `full_halfcheetah_150k`, `full_walker2d_150k`, `full_hopper_transfer_150k`, `full_ant_150k` and `full_humanoid_150k`. MultiGoal uses `main_multigoal_60k`.
+- Replace the `full_` prefix in a task name with `joint_` for post hoc joint selection. Use `peak_` for the highest mean drift AUC subject to winning all ten selection comparisons, or `mean_` for the highest mean drift AUC within each task. `history_shared` uses the ratio of recent to historical error for all four algorithms.
+- For `schedule.rule.mode == "auto"`, pass SAC's current log temperature. Initialize the temperature to `schedule.rule.base`. The configuration specifies `temperature_lr` and the target entropy per action dimension in `entropy_per_action`. The optimizer updates the temperature. The scheduled coefficient enters the soft value target and policy loss. See [the SAC update](driftlab/sac.py) for the order of operations.
+- If `schedule.survival` is true, call `schedule(td_errors, terminated=terminated)` with one Boolean per sample. Use `False` for a time-limit truncation alone. Other schedules with a fixed base coefficient take `schedule(td_errors)`.
+- Set `learners` to run multiple independent schedules. The leading dimension indexes learners, followed by the batch and optional Q-network dimensions. The output contains one coefficient per learner. Save the statistics with `state_dict()` and restore them with `load_state_dict()` on a scheduler built from the same configuration.
 
-## 核验配置与权重
+## Inspect a run, retrain or verify weights
 
-在 Linux 或 WSL 中按下节步骤安装依赖并编译仿真模块后，可核对指定批次并打印完整训练命令。Windows 用户可在 PowerShell 中使用 `.\local.cmd` 代替 `python`，它会调用 WSL Ubuntu 下项目目录内的 `.venv/bin/python`。
+After installing the dependencies and building the simulator as described below, print a batch's training command and check its configuration. On Windows, run the commands in WSL Ubuntu or use `.\local.cmd` in place of `python` from PowerShell.
 
 ```bash
 python -m driftlab.reproduce runs/hc_sac_damped
 ```
 
-仓库包含训练配置、原始评估回报、调度统计量和核验记录。最终权重单独保存在实验机器上。具备相应的 `runs/<批次名>/final.pt` 和 CUDA 设备后，可重放终点评估。完整权重检查需要全部正式批次的权重。
+To train the entire batch again on CUDA, give it a fresh name. The command creates `runs/hc_sac_damped_copy/` and stops if that directory already exists.
+
+```bash
+python -m driftlab.reproduce runs/hc_sac_damped --train-as hc_sac_damped_copy
+```
+
+The repository includes configurations, raw evaluation returns, scheduler statistics and verification records. Final weights are stored separately on the training machines. Replaying an endpoint requires CUDA and the corresponding `runs/<batch>/final.pt`. The full weight audit requires checkpoints for every batch in the formal studies.
 
 ```bash
 python -m driftlab.reproduce runs/hc_sac_damped --verify
 python study.py --require-weights --output .work/with_weights
 ```
 
-`study.py` 从逐回合记录复算 AUC，检查交互预算、更新次数、配对、调度器数值、重复训练和文件摘要。`--selection-only` 限于选参批次，`--studies-only` 包括选参与验证批次。默认还统计早期探索批次。`--require-weights` 要求每个正式批次的 `final.pt` 均存在且摘要一致。
+`study.py` checks interaction budgets, update counts, pairing, scheduler values, duplicate training configurations and file hashes. Use `--selection-only` for selection batches or `--studies-only` for selection and validation. By default the audit includes early exploratory runs. `--require-weights` also checks that the required checkpoints exist and match their hashes.
 
-`driftlab.reproduce` 默认打印训练命令并核对调度器参数。`--verify` 在真实环境中使用训练完成的策略重新评估最后一个时间点，逐回合比较长度、回报并检查调度状态。在原训练设备上复查可以避免浮点计算顺序变化。将 `--train-as` 和新批次名用于独立副本，可重建指定的完整训练批次。训练目录已存在时会终止。首次训练固定配置可在只有代码和 `results/locked/` 的新目录执行 `python confirm.py --train check_hc_sac`。
+`--verify` replays the last evaluation in the environment and checks episode lengths, returns and scheduler state. Using the original device reduces floating-point differences. In a fresh directory containing the code and `results/locked/`, use `python confirm.py --train check_hc_sac` to train a configuration fixed before evaluation.
 
-## 在 Linux 或 WSL 建立训练环境
+## Set up training on Linux or WSL
 
-安装兼容 CUDA 12.8 的驱动、Python 3.12 开发头文件及支持 C++17、OpenMP 的 g++。本机 RTX 5090 Laptop 使用 PyTorch 2.7.1 和 NumPy 2.3.5，西部服务器 RTX PRO 6000 Blackwell Server Edition 使用 PyTorch 2.8.0 和 NumPy 2.3.2。两者均使用 Gymnasium 0.29.1 与 MuJoCo 3.2.7。各批次的实际版本和训练源文件摘要见 `manifest.json` 的 `runtime`。
+Install the Python 3.12 development headers and a C++17 compiler with OpenMP support. The build uses g++. Training also requires a driver compatible with CUDA 12.8. CPU tests use the CPU build of PyTorch with the remaining dependencies from `requirements-west.txt`.
 
 ```bash
 mkdir -p .work/scratch
@@ -78,27 +111,25 @@ python build.py
 python -m pytest -q tests
 ```
 
-本机环境对应 `requirements-local.txt`。较早服务器的环境见 `requirements.txt`。
+The RTX PRO 6000 Blackwell Server Edition used PyTorch 2.8.0 and NumPy 2.3.2 from [requirements-west.txt](requirements-west.txt). The RTX 5090 Laptop used PyTorch 2.7.1 and NumPy 2.3.5 from [requirements-local.txt](requirements-local.txt). Both used Gymnasium 0.29.1 and MuJoCo 3.2.7. [requirements.txt](requirements.txt) records an earlier environment. Each manifest's `runtime` field gives the actual library versions and training source hashes.
 
-## 训练与选参
+## Training and selection protocol
 
-1. [环境配置](reference/config.py) 和 [漂移轨迹](reference/drift.py) 沿用原项目的定义。MuJoCo 每条策略与环境交互 150,000 步，每 10,000 步评估 10 个回合，包含零步和终点。MultiGoal 每条策略交互 60,000 步，每 1,000 步评估 10 个回合。并行环境的交互总数计入预算。每个评估点固定当前物理参数或目标位置，使用确定性动作。
-2. [训练入口](driftlab/run.py) 和 [并行网络](driftlab/batch.py) 为每条策略分别保存网络参数、优化器状态、经验和调度统计量。[MuJoCo](driftlab/physics.cpp) 通过 [world.py](driftlab/world.py) 并行仿真。[MultiGoal](driftlab/toy.py) 在 GPU 上执行。算法实现见 [SAC](driftlab/sac.py)、[PPO](driftlab/ppo.py)、[SQL](driftlab/sql.py) 和 [MEow](driftlab/meow.py)。
-3. 每个时间点取 10 个回合的原始回报均值，再按实际交互步数进行梯形积分。每个任务内等权平均种子，之后等权平均任务。四种漂移权重相同。每个任务的稳态 SAC 是其 nAUC 分母，五任务 nAUC 分母为五个稳态 SAC 的均值。MultiGoal 的回报为负，直接报告原始 AUC 差值。
-4. [studies.json](studies.json) 中的 `runs`、`anchor`、`stationary`、`focused` 和 `joint` 分别指定完整漂移比较、稳态 SAC 所在批次、其他稳态批次、专项实验及相同配置跨漂移合并的批次。[compare.py](compare.py) 检查每种算法的网络与训练设置、评估预算、初始回报和漂移轨迹。
-5. [five.py](five.py) 排除漂移初始评估回报有差异及记录到反馈启用前存在差异的候选。每个算法依次最大化四种漂移中领先的种类数、四种漂移均值领先的任务数、稳态是否领先、十项比较的最小相对增幅和整体漂移均值。每项均与常规和调优对照中表现较好的一方比较。组合数由候选数量相乘得到，各组合复用已训练的策略。
-6. [confirm.py](confirm.py) 记录逐任务和跨任务参数、训练配置与来源。[frequency.py](frequency.py) 将漂移从五段改为十段，评估间隔缩短为 5,000 步。[paired.py](driftlab/paired.py) 补齐反馈消融中缺少的对照。只有尚未训练的配置进入新批次。汇总时逐个检查 `results/locked/` 中的签名。
-7. [budget.py](driftlab/budget.py) 根据次序统计量计算相同候选数量下的预期 AUC。[transfer.py](driftlab/transfer.py) 比较不同选参目标下的验证表现。[joint.py](driftlab/joint.py) 使用原选参数据和种子 42 的五段、十段数据，筛选三个场景中最小相对增幅最高的固定组合。[challenge.py](driftlab/challenge.py) 将训练种子和漂移序列种子均设为 17，分成六段，每段 25,000 步，四种漂移均每 5,000 步评估一次。每个任务和算法的所有方法在同一个批次完成验证。
-8. [validation.py](driftlab/validation.py) 从训练目录逐条读取共用调度、两种调优对照、常规对照与关闭反馈配置的评估回报。对五段、十段和六段分别积分后，核对按种子等权的结果，逐个排除任务检查敏感性。统一间隔时只使用所有场景都有的评估时间点。
+1. The [task definitions](reference/config.py) and [drift schedules](reference/drift.py) specify how the environment changes. The main MuJoCo runs use 150,000 interactions per policy and evaluate every 10,000 steps. MultiGoal uses 60,000 interactions and evaluates every 1,000 steps. Evaluations include step zero and the endpoint. Each evaluation holds the physics or goal positions fixed for ten episodes with deterministic actions. The budget counts interactions across all parallel environments.
+2. The [runner](driftlab/run.py) and [batched networks](driftlab/batch.py) keep parameters, optimizer state, experience and scheduler statistics separate for each policy. [world.py](driftlab/world.py) uses the [MuJoCo extension](driftlab/physics.cpp) for parallel simulation. [MultiGoal](driftlab/toy.py) runs on the GPU.
+3. Average ten raw episode returns at each evaluation point and integrate with the trapezoidal rule over actual environment steps. Average seeds within each task, then tasks with equal weight. Per-task nAUC uses steady SAC on that task as the denominator. The five-task denominator is the mean of the five steady SAC scores. MultiGoal reports absolute AUC differences because returns are negative.
+4. In [studies.json](studies.json), `runs` lists full drift comparisons, `anchor` identifies steady SAC, `stationary` lists other steady runs, `focused` lists targeted experiments and `joint` groups matching configurations across drift types. [compare.py](compare.py) checks training settings, networks, evaluation budgets, initial returns and drift trajectories.
+5. For the five-task selection table, [five.py](five.py) excludes candidates with unequal initial drift returns or recorded differences before feedback begins. It ranks combinations by the number of drift types won, the number of tasks won on mean drift AUC, a steady-condition win, the smallest relative gain across those ten comparisons and finally mean drift AUC. Each comparison uses the better of the default and tuned baselines. Combinations reuse trained policies.
+6. [confirm.py](confirm.py) records task-specific and shared configurations with their sources. [frequency.py](frequency.py) changes five segments to ten and evaluates every 5,000 steps. [paired.py](driftlab/paired.py) adds missing controls for the feedback ablation. Only new configurations require training. Aggregation checks signatures against `results/locked/`.
+7. [budget.py](driftlab/budget.py) uses order statistics to estimate expected AUC with equal candidate counts. [transfer.py](driftlab/transfer.py) compares selection objectives. [joint.py](driftlab/joint.py) maximizes the smallest gain across the selection data and the two seed-42 settings. [challenge.py](driftlab/challenge.py) sets both training and drift seeds to 17, uses six 25,000-step segments and evaluates every 5,000 steps. All methods for a task and algorithm share a batch.
+8. [validation.py](driftlab/validation.py) integrates the five-, ten- and six-segment traces separately, checks the equal weighting of seeds and excludes one task at a time. The common-interval analysis uses only evaluation points present in all three settings.
 
-## 结果目录和参数记录
+## Records and archives
 
-运行完整复算时保留 `results/locked/`、`results/verified/` 和 `results/initial/`。它们分别用于读取训练前保存的参数、检查原始记录及权重、核验并行批次之间的初始条件。仅复算其中一部分时建议指定单独的输出目录，如 `python study.py --selection-only --output .work/selection`。
+Keep `results/locked/`, `results/verified/` and `results/initial/` for a full audit. They contain the configurations recorded before training, file and checkpoint verification records, and initial-condition checks. Use a separate output directory for a subset, for example `python study.py --selection-only --output .work/selection`.
 
-训练清单中的 `check_` 和 `common_` 对应种子 42 的五段验证，`freq_` 对应十段，`paired_` 对应匹配的关闭反馈对照。`peak_` 和 `dense_` 记录补充选参方式所需的五段和十段验证。`unseen_` 使用种子 17 的六段设置。重复使用的策略可以在多个比较中出现，训练配置摘要只计一次。
+Run names beginning with `check_` or `common_` refer to the five-segment seed-42 evaluation. `freq_` marks ten segments, `paired_` identifies matched controls with feedback disabled, and `peak_` and `dense_` cover additional selection objectives. `unseen_` marks the six-segment seed-17 evaluation. A policy can appear in several comparisons while counting only once as a training configuration.
 
-## 实验记录与压缩包
+[auc.csv](results/auc.csv) and [by_seed.csv](results/by_seed.csv) cover all retained batches and use each batch's own baseline. Use the individual study tables for cross-batch comparisons.
 
-`results/auc.csv` 与 `results/by_seed.csv` 覆盖保留的所有批次，内部对照取自各自清单。跨批次比较使用各研究目录中的结果表。`results/verified/` 保存权重核验记录，`results/initial/` 保存初始条件核验记录。
-
-运行 `python bundle.py` 生成 `AES_AUC.zip`，其中包含核心代码、环境配置、测试、训练清单、逐回合记录、结果表和 SHA-256 摘要。运行 `python bundle.py --verify` 可将压缩包逐文件与当前目录核对。
+Run `python bundle.py` to create `AES_AUC.zip` with source code, documentation, environment specifications, tests, manifests, episode records, result tables and SHA-256 hashes. Run `python bundle.py --verify` to compare the archive with the current directory.
