@@ -6,6 +6,8 @@ Adaptive Entropy Scheduling (AES) adjusts the entropy coefficient during reinfor
 
 This repository contains a new set of *Tracking Drift* experiments with [SAC](driftlab/sac.py), [PPO](driftlab/ppo.py), [SQL](driftlab/sql.py) and [MEow](driftlab/meow.py) on five MuJoCo-v4 tasks and MultiGoal. These experiments did not cover Isaac Gym.
 
+This repository is a retroactive reproduction. The original data and hyperparameter tuning details were lost, so the settings, environment and resources in the current reproduction differ from those reported in the paper. If you cite Tracking Drift or include its results in comparisons, you may use either the numbers in this repository or those reported in the paper. The numerical results from the current version are attached in this repository.
+
 [Detailed results in Chinese](RESULTS.md) · [Held-out AUC](results/共用参数留出种子等权AUC.csv) · [All drift averages](results/漂移平均AUC总表.csv) · [Five MuJoCo tasks](results/五任务/AUC主表.csv) · [MultiGoal](results/multigoal_60k/AUC主表.csv)
 
 ## Recompute AUC on a CPU

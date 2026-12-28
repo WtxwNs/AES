@@ -6,6 +6,8 @@ AES 在强化学习训练中根据近期的预测误差调整熵系数，用它�
 
 本仓库提供 *Tracking Drift* 的一组新实验，覆盖 [SAC](driftlab/sac.py)、[PPO](driftlab/ppo.py)、[SQL](driftlab/sql.py) 和 [MEow](driftlab/meow.py)。实验环境包括五个 MuJoCo-v4 任务和 MultiGoal。本次实验未运行 Isaac Gym。
 
+这个仓库是事后复现。原始数据和调参细节已经遗失，现在的复现版本与论文记载的设置、环境、资源均有不同。如果您希望参考 Tracking Drift 或将它的结果纳入比较，使用仓库中的数值或论文中的数值均可。当前版本的数值结果已附在仓库中。
+
 [结果说明](RESULTS.md) · [两个留出种子的共用参数 AUC](results/共用参数留出种子等权AUC.csv) · [漂移平均 AUC 总表](results/漂移平均AUC总表.csv) · [五个 MuJoCo 任务](results/五任务/AUC主表.csv) · [MultiGoal](results/multigoal_60k/AUC主表.csv)
 
 ## 在 CPU 上复算 AUC
