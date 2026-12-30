@@ -1,22 +1,47 @@
 name: Reproduction checks
+
 on: [push, pull_request]
+
 permissions:
   contents: read
 
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+
 jobs:
-  cpu:
+  scores:
+    name: CPU quick start
     runs-on: ubuntu-latest
-    env:
-      OMP_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
-      OPENBLAS_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
+      - name: Prepare workspace
+        run: |
+          mkdir -p .work/scratch
+          echo "TMPDIR=$PWD/.work/scratch" >> "$GITHUB_ENV"
+      - name: Recompute all five tables from episode returns
+        run: |
+          python -m pip install numpy==2.3.2
+          python -m benchmarks --write .work/report
+          diff -ru benchmarks/results .work/report
+          python -m benchmarks --trace ppo hc five abrupt
+
+  tests:
+    name: Schedules, MuJoCo and documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Prepare workspace
         run: |
           mkdir -p .work/scratch
@@ -24,14 +49,8 @@ jobs:
       - name: Install CPU dependencies
         run: |
           python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -r requirements-west.txt
-      - name: Build MuJoCo extension
-        run: python build.py
-      - name: Recompute AUC from episode returns
-        run: |
-          python study.py --output .work/recalculated
-          cmp results/entropy_rules.json .work/recalculated/entropy_rules.json
-          cmp results/漂移平均AUC总表.csv .work/recalculated/漂移平均AUC总表.csv
-          cmp results/共用参数留出种子等权AUC.csv .work/recalculated/共用参数留出种子等权AUC.csv
-      - name: Test learning, physics and recorded experiments
-        run: python -m pytest -q tests
+          python -m pip install -e ".[train,test]" numpy==2.3.2
+      - name: Build the MuJoCo extension
+        run: python -m driftlab.build
+      - name: Test algorithms, data and README links
+        run: python -m pytest -q

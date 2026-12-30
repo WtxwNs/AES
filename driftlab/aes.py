@@ -19,7 +19,7 @@ class AES(Scheduler):
 
     @classmethod
     def from_results(cls, group, algorithm, device="cpu", learners=1,
-                     path=Path("results/entropy_rules.json")):
+                     path=Path(__file__).with_name("entropy_rules.json")):
         settings = json.loads(Path(path).read_text(encoding="utf-8"))
         config = settings[group][algorithm]
         return cls(Rule(**config["rule"]), device=device, learners=learners)

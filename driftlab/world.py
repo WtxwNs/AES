@@ -4,8 +4,8 @@ import gymnasium as gym
 import numpy as np
 import torch
 
-from reference.config import make_run
-from reference.drift import DriftSchedule
+from .reference.config import make_run
+from .reference.drift import DriftSchedule
 from ._physics import Pool
 
 

@@ -1,0 +1,17 @@
+drift,algorithm,recipe,batch,schedule,default,default_auc_M,aes_auc_M,gain_pct
+abrupt,SAC,norm,blend,mixs1,auto,171.193657886,241.833848856,41.26332239
+linear,SAC,norm,blend,mixs1,auto,152.483931234,167.606654903,9.91758512
+periodic,SAC,norm,blend,mixs1,auto,209.372342636,214.517678258,2.45750492
+mixed,SAC,norm,blend,mixs1,auto,171.417540404,235.074190939,37.13543572
+abrupt,PPO,focus,balance,px4,fixed_0,113.488238722,141.161769743,24.38449247
+linear,PPO,focus,balance,px4,fixed_0,102.627333023,140.956215659,37.34763587
+periodic,PPO,focus,balance,px4,fixed_0,100.044452733,120.635470065,20.58186813
+mixed,PPO,focus,balance,px4,fixed_0,114.224512015,137.220862143,20.13258776
+abrupt,SQL,double,hazard,qh11,fixed_1,168.188399151,204.744879202,21.73543493
+linear,SQL,double,hazard,qh11,fixed_1,138.992624779,168.703759824,21.37605149
+periodic,SQL,double,hazard,qh11,fixed_1,155.467569179,178.006209050,14.49732571
+mixed,SQL,double,hazard,qh11,fixed_1,148.460255213,186.525189300,25.63981453
+abrupt,MEow,norm,recover,mh13,fixed_0.2,38.168473406,132.320399412,246.67459189
+linear,MEow,norm,recover,mh13,fixed_0.2,6.131813763,73.428330445,1097.49772720
+periodic,MEow,norm,recover,mh13,fixed_0.2,40.781117369,98.007886357,140.32663321
+mixed,MEow,norm,recover,mh13,fixed_0.2,39.697966111,114.579397163,188.62787792

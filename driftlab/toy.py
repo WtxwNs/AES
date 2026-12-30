@@ -3,9 +3,9 @@ from dataclasses import replace
 import numpy as np
 import torch
 
-from reference.config import make_run
-from reference.drift import DriftSchedule
-from reference.envs import MultiGoal
+from .reference.config import make_run
+from .reference.drift import DriftSchedule
+from .reference.envs import MultiGoal
 from .batch import Graph, Replay
 
 

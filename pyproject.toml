@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracking-drift-aes"
+version = "0.1.0"
+description = "Adaptive entropy scheduling for reinforcement learning under changing dynamics"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=2.0,<3", "torch>=2.7,<2.9", "gymnasium==0.29.1"]
+
+[project.optional-dependencies]
+train = ["mujoco==3.2.7", "pybind11==3.1.0", "imageio==2.37.0"]
+test = ["pytest>=8", "beautifulsoup4>=4.12", "markdown-it-py>=3", "PyYAML>=6"]
+
+[project.urls]
+Repository = "https://github.com/WtxwNs/AES"
+Paper = "https://proceedings.mlr.press/v306/wang26jc.html"
+
+[tool.setuptools.packages.find]
+include = ["driftlab*"]
+
+[tool.setuptools.package-data]
+driftlab = ["entropy_rules.json", "physics.cpp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

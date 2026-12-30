@@ -3,7 +3,7 @@
 *.yml text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
-*.cmd text eol=crlf
-*.npz binary
-runs/** -text
-results/** -text
+*.csv text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.cff text eol=lf

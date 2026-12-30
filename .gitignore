@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 *.py[cod]
 runs/
-results/
+outputs/
 *.tar.gz
 *.so
 .venv/
@@ -11,3 +11,7 @@ results/
 *.pt
 *.pth
 *.env
+*.egg-info/
+dist/
+build/
+.ruff_cache/

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the paper for AES. For the benchmark, also report the repository commit."
+title: "Tracking Drift"
+type: software
+authors:
+  - name: "Tracking Drift contributors"
+repository-code: "https://github.com/WtxwNs/AES"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Tracking Drift: Variation-Aware Entropy Scheduling for Non-Stationary Reinforcement Learning"
+  authors:
+    - family-names: Wang
+      given-names: Tongxi
+    - family-names: Xia
+      given-names: Zhuoyang
+    - family-names: Chen
+      given-names: Xinran
+    - family-names: Liu
+      given-names: Shan
+  collection-title: "Proceedings of the 43rd International Conference on Machine Learning"
+  collection-type: "Proceedings of Machine Learning Research"
+  volume: 306
+  start: 131303
+  end: 131347
+  year: 2026
+  url: "https://proceedings.mlr.press/v306/wang26jc.html"

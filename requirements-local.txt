@@ -1,7 +1,0 @@
-numpy==2.3.5
-torch==2.7.1
-gymnasium==0.29.1
-mujoco==3.2.7
-imageio==2.38.1
-pybind11==3.1.0
-pytest==9.2.0

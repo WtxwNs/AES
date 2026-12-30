@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from driftlab._physics import Pool
-from reference.envs import MuJoCo
+from driftlab.reference.envs import MuJoCo
 
 
 @pytest.mark.parametrize("task", ["Hopper-v4", "HalfCheetah-v4", "Walker2d-v4", "Ant-v4", "Humanoid-v4"])

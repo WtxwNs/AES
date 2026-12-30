@@ -4,21 +4,26 @@ from pathlib import Path
 
 import gymnasium as gym
 import numpy as np
+import pytest
 import torch
 
+from benchmarks.protocol import DATA
+from benchmarks.score import read_curves
+from benchmarks.train import jobs
 from driftlab.aes import AES
 from driftlab.batch import Streams
 from driftlab.control import SAC_RULES, Scheduler, delayed, design, onset
 from driftlab.meow import Energy, MEOW_RULES
+from driftlab.presets import EntropySchedule
 from driftlab.run import MODELS, parse
 from driftlab.sql import stein, value
 from driftlab.toy import transition
 from driftlab.world import World
-from reference.common import Space, QNetwork, log_tanh_derivative
-from reference.config import Entropy, SQL
-from reference.envs import MultiGoal
-from reference.schedule import AESScheduler
-from reference.sql import ParticlePolicy, soft_value, stein_direction
+from driftlab.reference.common import Space, QNetwork, log_tanh_derivative
+from driftlab.reference.config import Entropy, SQL
+from driftlab.reference.envs import MultiGoal
+from driftlab.reference.schedule import AESScheduler
+from driftlab.reference.sql import ParticlePolicy, soft_value, stein_direction
 
 
 def collect(task="HalfCheetah-v4", with_end=False):
@@ -74,6 +79,40 @@ def test_prefix_matches_reference():
     assert schedule.count == reference.count == 12
 
 
+@pytest.mark.parametrize("algo", ["sac", "ppo", "sql", "meow"])
+def test_public_preset_matches_learner(algo):
+    cfg, (catalog, model) = list(jobs(algo, "hopper", "five", quick=True))[1]
+    rows = design(catalog, cfg.labels, cfg.seeds, cfg.patterns)
+    world = World(cfg.task, cfg.steps, rows, cfg.copies, cfg.workers, False, cfg.drift_seed, cfg.segments)
+    learner = model(rows, cfg, world, Streams(rows, "cpu"))
+    module = EntropySchedule(algo, action_dim=world.act)
+    x, a, reward, y, done = collect(cfg.task, with_end=True)
+    torch.manual_seed(23)
+    q = QNetwork(space(cfg.task), 64)
+    delta = (q(x, a) - reward - cfg.gamma * (~done) * q(y, a)).detach()
+    assert done.any()
+    for part, ends in zip(delta.split(16), done.split(16), strict=True):
+        args = {}
+        if algo != "ppo":
+            args["terminated"] = ends
+        if algo == "sac":
+            args["log_alpha"] = learner.log_alpha
+            learner.schedule.observe(cfg.gamma * (~ends).float()[None])
+            expected = learner.schedule.update(part[None], learner.log_alpha)
+        elif algo == "ppo":
+            expected = learner.schedule.update(part[None])
+        else:
+            expected = learner.schedule(part[None], ends[None])
+        actual = module(part, **args)
+        assert actual.ndim == 0 and not actual.requires_grad
+        torch.testing.assert_close(actual, expected.squeeze(), rtol=0., atol=0.)
+    if algo == "sac":
+        assert torch.isfinite(module.sac_target_entropy())
+    restored = EntropySchedule(algo, action_dim=world.act)
+    restored.load_state_dict(module.state_dict())
+    torch.testing.assert_close(module(part, **args), restored(part, **args), rtol=0., atol=0.)
+
+
 def test_relative_schedule():
     rows = design(SAC_RULES, ["auto_peak", "td_half", "td_history_heat"], [43], ["periodic"])
     sched = Scheduler(rows, "cpu")
@@ -116,14 +155,11 @@ def test_temperature_damping():
     grid = {label: replace(SAC_RULES[label], adapt_after=3) for label in
             ("damped_45", "joint_25_cool", "joint_40_warm", "fast_linear")}
     schedule = Scheduler(design(grid, list(grid), [42], ["abrupt"]), "cpu")
-    path = Path("runs/hc_sac_early")
-    meta = json.loads((path/"manifest.json").read_text(encoding="utf-8"))
-    index = meta["config"]["labels"].index("auto_5x")
-    events = [json.loads(s) for s in (path/"curve.jsonl").read_text(encoding="utf-8").splitlines()]
+    curves = read_curves(DATA / "sac/five/hc.csv", "sac", "five")
+    temperatures = curves["norm", "auto", "abrupt"].alpha
     errors = (q(x, a)-reward-.99*q(y, a)).detach()
     history = []
-    for e, delta in zip(events, errors.split(12), strict=True):
-        base = float(e["controller"][index][0])
+    for base, delta in zip(temperatures, errors.split(12), strict=True):
         observed = schedule.update(delta.expand(len(grid), -1), torch.full((len(grid), 1), np.log(base),
                                                                          dtype=torch.float32))
         raw = torch.quantile(delta.abs(), .9).item()
@@ -172,7 +208,7 @@ def test_plateau_and_power():
 
 
 def test_exported_schedules():
-    settings = json.loads(Path("results/entropy_rules.json").read_text(encoding="utf-8"))
+    settings = json.loads(Path("driftlab/entropy_rules.json").read_text(encoding="utf-8"))
     torch.manual_seed(78)
     x, a, reward, y, ended = collect(with_end=True)
     q = QNetwork(space(), 64)

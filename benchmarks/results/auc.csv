@@ -1,0 +1,5 @@
+algorithm,recipe,batch,schedule,default,default_auc_M,aes_auc_M,gain_pct
+SAC,norm,blend,mixs1,auto,176.116868040,214.758093239,21.94067248
+PPO,focus,balance,px4,fixed_0,107.596134123,134.993579402,25.46322459
+SQL,double,hazard,qh11,fixed_1,152.777212080,184.495009344,20.76081690
+MEow,norm,recover,mh13,fixed_0.2,31.194842662,104.584003344,235.26055726

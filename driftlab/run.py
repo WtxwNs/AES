@@ -126,7 +126,7 @@ def provenance():
         "gpu": torch.cuda.get_device_name(), "python": platform.python_version(),
         "gymnasium": gymnasium.__version__, "numpy": np.__version__,
         "files": {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
-                  for p in sorted(Path("driftlab").glob("*")) if p.suffix in (".py", ".cpp")},
+                  for p in sorted(Path("driftlab").rglob("*")) if p.suffix in (".py", ".cpp")},
     }
 
 
@@ -237,11 +237,11 @@ MODELS = {"sac": (SAC_RULES, SAC), "sql": (SQL_RULES, SQL),
           "meow": (MEOW_RULES, MEow), "ppo": (PPO_RULES, PPO)}
 
 
-def run(cfg):
+def run(cfg, *, model_spec=None):
     torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.manual_seed(0)
-    catalog, model = MODELS[cfg.algo]
+    catalog, model = MODELS[cfg.algo] if model_spec is None else model_spec
     rows = design(catalog, cfg.labels, cfg.seeds, cfg.patterns)
     if cfg.algo != "sac" and any(row["rule"]["mode"] == "auto" for row in rows):
         raise ValueError("自动温度控制只适用于 SAC")

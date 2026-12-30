@@ -10,6 +10,12 @@ from .batch import MLP, optimize, polyak
 from .control import Scheduler
 
 
+def target_entropy(schedule, initial, final, action_dim):
+    weight = torch.exp(-(schedule.count - 1) / schedule.decay)
+    h = torch.lerp(final, initial, weight)
+    return (h + schedule.boost * schedule.surprise).clamp(max=.55) * action_dim
+
+
 class SAC(nn.Module):
     def __init__(self, rows, cfg, space, rng):
         super().__init__()
@@ -74,10 +80,7 @@ class SAC(nn.Module):
         optimize(self.pi_opt, pi_loss)
         # 自动温度以每个动作维度的目标熵为单位，标准 SAC 的目标恒为 -1。
         if self.regulated:
-            weight = torch.exp(-(self.schedule.count-1)/self.schedule.decay)
-            h = torch.lerp(self.final_entropy, self.initial_entropy, weight)
-            feedback = self.schedule.boost*self.schedule.surprise
-            target_h = (h+feedback).clamp(max=.55)*self.action_dim
+            target_h = target_entropy(self.schedule, self.initial_entropy, self.final_entropy, self.action_dim)
             previous = self.log_alpha.detach().clone()
         else:
             target_h = -self.action_dim
